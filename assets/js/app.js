@@ -157,7 +157,7 @@ function updateTaipeiClock() {
             quizCodesMap = data.quizCodes || {};
             userQuizLimitsMap = data.userQuizLimits || {};
             quizUsageMap = data.quizUsage || {};
-            pointsBankMap = data.pointsBank || pointsBankMap;
+            pointsBankMap = { wallets: {}, purchaseCounts: { accounts: {}, devices: {} }, loanLimits: {}, loans: {}, ledger: {}, treasuryEmail: '' };
             quizReviewUsageMap = data.quizReviewUsage || {};
             quizReviewSessionsMap = data.quizReviewSessions || {};
             testHistoryRecords = data.testHistory || [];

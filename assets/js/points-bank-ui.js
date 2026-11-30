@@ -1,4 +1,4 @@
-/* 積分銀行 UI 與流程。點數交易本身由 firebase.js 的 Realtime Database transaction 處理。 */
+/* 積分銀行 UI 與流程；帳本交易由受信任的 Firebase Callable Functions 執行。 */
 let pointsBankSyncPromise = null;
 let pointsBankSyncEmail = null;
 
@@ -45,6 +45,7 @@ function getPointsPurchaseQuote(kind, code, user = currentUser) {
     const deviceDaily = device.dailyDate === today ? Number(device.dailyCount || 0) : 0;
     const accountGlobal = Number(account.globalCount || 0);
     const deviceGlobal = Number(device.globalCount || 0);
+    if (mode === 'none') return { allowed: true, cost: Math.round(base * 100) / 100, base, overLimit: false, mode, max, accountDaily, deviceDaily, accountGlobal, deviceGlobal, key };
     if (mode === 'global' && (accountGlobal >= max || deviceGlobal >= max)) {
         const isAccount = accountGlobal >= max;
         return {
