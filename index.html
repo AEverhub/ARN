@@ -4,18 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>測驗系統-網頁版(Web ST) -V5-Pro</title>
+    <title>RMS多功能線上題測系統</title>
 
     <script src="assets/js/mathjax-config.js"></script>
     <!-- 正式 PDF 先由瀏覽器排版成圖片，再嵌入 PDF，確保 Android PDF 閱讀器中文字不亂碼。 -->
 
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261123-reading-passages">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261130-rms-login-mobile-v2">
     <link rel="stylesheet" href="assets/css/mbti.css">
     <link rel="stylesheet" href="assets/css/points-bank.css?v=20261123-bank-balance-adjustment">
 </head>
 <body oncontextmenu="return false">
 
 <header class="top-navbar">
+    <a class="top-brand" href="#" onclick="switchView('login'); return false;" aria-label="RMS多功能線上題測系統首頁">
+        <img src="assets/img/logo.svg" alt="">
+        <span class="top-brand-name">RMS多功能線上題測系統</span>
+        <span class="top-brand-short">RMS</span>
+    </a>
     <div class="taipei-clock" id="taipei-clock">
         <span>台北時間: 載入中...</span>
     </div>
@@ -53,8 +58,27 @@
                 <svg class="r2" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="rgba(216,222,229,.35)" stroke-width="1" stroke-dasharray="2 6"/><circle cx="59" cy="9" r="2.5" fill="#5ac8fa"/></svg>
                 <img src="assets/img/logo.svg" alt="RMS">
             </div>
-            <h1 id="auth-title">登入 RMS 帳號</h1>
-            <p id="auth-subtitle" class="auth-sub">一個帳號，使用 RMS 所有服務。</p>
+            <h1 id="auth-title">選擇登入方式</h1>
+            <p id="auth-subtitle" class="auth-sub">登入 RMS多功能線上題測系統</p>
+            <div class="auth-provider-options" id="auth-provider-options" role="group" aria-label="選擇登入方式">
+                <button type="button" class="auth-provider-option" onclick="showRmsAuthForm()">
+                    <span class="auth-provider-icon rms-provider-icon"><img src="assets/img/logo.svg" alt=""></span>
+                    <span class="auth-provider-copy"><strong>RMS 帳號登入</strong><small>使用 RMS 共用帳號</small></span>
+                    <span class="auth-provider-arrow" aria-hidden="true">›</span>
+                </button>
+                <button type="button" class="auth-provider-option" onclick="showUnavailableAuthProvider()">
+                    <span class="auth-provider-icon google-provider-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.89 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.73 7.18l7.64 5.93c4.45-4.1 7.16-10.15 7.16-17.58z"/><path fill="#FBBC05" d="M10.53 28.59A14.46 14.46 0 0 1 9.75 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.87l-7.64-5.93c-2.12 1.42-4.83 2.27-8.27 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+                    <span class="auth-provider-copy"><strong>Google 登入</strong><small>暫不開放</small></span>
+                    <span class="auth-provider-arrow" aria-hidden="true">›</span>
+                </button>
+                <button type="button" class="auth-provider-option" onclick="showUnavailableAuthProvider()">
+                    <span class="auth-provider-icon apple-provider-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M33.3 25.2c0-3.4 2.8-5 2.9-5.2-1.6-2.4-4.1-2.7-5-2.8-2.1-.2-4.2 1.2-5.3 1.2s-2.8-1.2-4.6-1.2c-2.4 0-4.7 1.4-6 3.6-2.6 4.5-.7 11.2 1.8 14.9 1.2 1.8 2.5 3.8 4.3 3.7 1.7-.1 2.3-1.2 4.4-1.2s2.7 1.2 4.5 1.2 3.1-1.8 4.3-3.6c1.4-2 2-4 2-4.1-.1 0-3.3-1.3-3.3-6.5zM29.8 14.9c.9-1.1 1.5-2.7 1.3-4.3-1.4.1-3.1 1-4.1 2.2-.9 1-1.6 2.6-1.4 4.1 1.6.1 3.2-.8 4.2-2z"/></svg></span>
+                    <span class="auth-provider-copy"><strong>Apple 登入</strong><small>暫不開放</small></span>
+                    <span class="auth-provider-arrow" aria-hidden="true">›</span>
+                </button>
+            </div>
+            <div id="rms-auth-panel" class="hidden">
+                <button type="button" class="auth-back-button" onclick="showAuthOptions()">← 選擇登入方式</button>
             <div class="auth-card">
                 <div class="seg" role="tablist" aria-label="帳號操作" data-on="0">
                     <i aria-hidden="true"></i>
@@ -96,6 +120,7 @@
             </div>
             </div>
             <p class="hint auth-note">RMS 帳號是站內帳號，不需要 Email。請妥善保管密碼。</p>
+            </div>
         </div>
     </div>
 
@@ -970,14 +995,14 @@
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="assets/js/app.js?v=20261123-bank-balance-adjustment"></script>
+<script src="assets/js/app.js?v=20261130-auth-readiness-v2"></script>
 <script src="assets/js/points-bank-ui.js?v=20261123-bank-balance-adjustment"></script>
 
 <script src="assets/js/extensions.js"></script>
 <div id="ui-message-modal" class="modal-overlay hidden"><div class="modal-card"><h3 id="ui-message-title" style="color:#fff">系統訊息</h3><div id="ui-message-content" class="notice-modal-content"></div><button class="main-btn btn-accent" onclick="closeUiMessage()">知道了</button></div></div>
 
 <!-- Firebase SDK 模組初始化與資料同步 -->
-<script type="module" src="assets/js/firebase.js?v=20261123-bank-balance-adjustment"></script>
+<script type="module" src="assets/js/firebase.js?v=20261130-auth-key-fix" onload="window.rmsAuthModuleLoaded?.()" onerror="window.rmsAuthModuleFailed?.()"></script>
 
 <script src="assets/js/mbti.js"></script>
 

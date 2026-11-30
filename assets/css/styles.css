@@ -1159,6 +1159,8 @@
     display: grid;
     place-items: center;
     width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
     padding: 40px 18px;
     position: relative;
     overflow: hidden;
@@ -1220,3 +1222,43 @@
 #login-screen .rms-terms-link { color: var(--rms-a1); font-size: 13px; }
 #login-screen .rms-terms-below .terms-box { max-height: 30vh; color: var(--rms-fg2); background: rgba(7,10,14,.88); border-color: var(--rms-line2); }
 @media (max-width: 600px) { #login-screen.auth-wrap { min-height: calc(100svh - 55px); padding: 30px 14px; } #login-screen .auth-card { padding: 22px 18px; } #login-screen .logo-orb { margin-bottom: 16px; } }
+
+/* RMS 品牌列與三種登入入口 */
+.top-navbar { gap: 14px; }
+.top-brand { display:flex; align-items:center; gap:10px; flex:0 0 auto; min-width:0; color:#f5f5f7; text-decoration:none; }
+.top-brand img { width:30px; height:30px; object-fit:contain; border-radius:50%; }
+.top-brand-name { font-size:.9rem; font-weight:750; letter-spacing:.02em; white-space:nowrap; }
+.top-brand-short { display:none; font-weight:800; letter-spacing:.08em; }
+#login-screen .auth-provider-options { display:grid; gap:11px; width:min(440px,100%); margin:0 auto; }
+#login-screen .auth-provider-option { display:flex; align-items:center; gap:14px; width:100%; min-height:76px; padding:13px 17px; border:1px solid var(--rms-line2); border-radius:16px; background:rgba(18,20,24,.72); color:var(--rms-fg); text-align:left; cursor:pointer; transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+#login-screen .auth-provider-option:hover { transform:translateY(-2px); border-color:rgba(90,200,250,.65); background:rgba(31,35,42,.9); box-shadow:0 12px 28px rgba(0,0,0,.28); }
+#login-screen .auth-provider-option:focus-visible, #login-screen .auth-back-button:focus-visible { outline:3px solid rgba(90,200,250,.6); outline-offset:3px; }
+#login-screen .auth-provider-icon { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:12px; background:rgba(255,255,255,.08); }
+#login-screen .auth-provider-icon img, #login-screen .auth-provider-icon svg { width:28px; height:28px; display:block; object-fit:contain; }
+#login-screen .rms-provider-icon img { width:34px; height:34px; border-radius:50%; }
+#login-screen .google-provider-icon { background:#fff; }
+#login-screen .google-provider-icon svg { width:24px; height:24px; }
+#login-screen .apple-provider-icon { color:#fff; }
+#login-screen .auth-provider-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:4px; }
+#login-screen .auth-provider-copy strong { font-size:.98rem; font-weight:700; }
+#login-screen .auth-provider-copy small { color:var(--rms-fg3); font-size:.78rem; }
+#login-screen .auth-provider-arrow { color:var(--rms-fg3); font-size:1.6rem; line-height:1; }
+#login-screen .auth-back-button { display:block; margin:0 auto 14px 0; padding:6px 0; border:0; background:transparent; color:var(--rms-a1); font-size:.9rem; cursor:pointer; }
+#login-screen #rms-auth-panel { width:min(440px,100%); margin:0 auto; }
+.rms-brand { display:flex; align-items:center; gap:12px; font-size:20px; letter-spacing:0 !important; }
+.rms-brand-logo { width:46px; height:46px; flex:none; object-fit:contain; }
+.rms-brand-name { display:block; }
+@media (max-width: 600px) {
+    .top-navbar { gap:8px; padding:0 10px; }
+    .top-brand { gap:6px; }
+    .top-brand img { width:27px; height:27px; }
+    .top-brand-name { display:none; }
+    .top-brand-short { display:inline; font-size:.84rem; }
+    .taipei-clock { flex:1 1 0; padding:5px 7px; font-size:.75rem; }
+    .menu-btn { padding:7px 9px; font-size:.8rem; }
+    #login-screen .auth-provider-option { min-height:70px; padding:11px 13px; }
+    #login-screen .auth-provider-icon { width:38px; height:38px; }
+    #login-screen .rms-provider-icon img { width:31px; height:31px; }
+    .rms-brand { gap:9px; font-size:17px; }
+    .rms-brand-logo { width:40px; height:40px; }
+}

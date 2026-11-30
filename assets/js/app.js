@@ -247,16 +247,33 @@ function updateTaipeiClock() {
         }
     });
 
+    let rmsAuthModuleState = 'loading';
+    let rmsAuthReady = false;
+    function showRmsAuthForm() {
+        document.getElementById('auth-provider-options')?.classList.add('hidden');
+        document.getElementById('rms-auth-panel')?.classList.remove('hidden');
+        setAuthMode('login');
+    }
+    function showAuthOptions() {
+        document.getElementById('rms-auth-panel')?.classList.add('hidden');
+        document.getElementById('auth-provider-options')?.classList.remove('hidden');
+        document.getElementById('auth-title').textContent = '選擇登入方式';
+        document.getElementById('auth-subtitle').textContent = '登入 RMS多功能線上題測系統';
+    }
+    function showUnavailableAuthProvider() {
+        alert('暫不開放請用RMS帳號登入');
+    }
     function setAuthMode(mode) {
         authMode = mode === 'register' ? 'register' : 'login';
         const isRegister = authMode === 'register';
+        const choosingProvider = document.getElementById('rms-auth-panel')?.classList.contains('hidden');
         document.getElementById('auth-login-tab').classList.toggle('active', !isRegister);
         document.getElementById('auth-register-tab').classList.toggle('active', isRegister);
         document.querySelector('#login-screen .seg')?.setAttribute('data-on', isRegister ? '1' : '0');
         document.getElementById('auth-login-tab').setAttribute('aria-selected', String(!isRegister));
         document.getElementById('auth-register-tab').setAttribute('aria-selected', String(isRegister));
-        document.getElementById('auth-title').innerText = isRegister ? '建立 RMS 帳號' : '登入 RMS 帳號';
-        document.getElementById('auth-subtitle').textContent = isRegister ? '只要帳號名稱和密碼，不需要 Email。' : '一個帳號，使用 RMS 所有服務。';
+        document.getElementById('auth-title').innerText = choosingProvider ? '選擇登入方式' : (isRegister ? '建立 RMS 帳號' : '登入 RMS 帳號');
+        document.getElementById('auth-subtitle').textContent = choosingProvider ? '登入 RMS多功能線上題測系統' : (isRegister ? '只要帳號名稱和密碼，不需要 Email。' : '一個帳號，使用 RMS 所有服務。');
         document.getElementById('auth-submit-btn').textContent = isRegister ? '建立 RMS 帳號' : '登入';
         document.getElementById('auth-email').placeholder = '你的帳號名稱';
         document.getElementById('auth-pass').autocomplete = isRegister ? 'new-password' : 'current-password';
@@ -292,6 +309,13 @@ function updateTaipeiClock() {
     setAuthMode('login');
 
     function checkAuthUnlock() {
+        const authMethodsReady = typeof window.rmsAuthSignIn === 'function' && typeof window.rmsAuthRegister === 'function';
+        rmsAuthReady = authMethodsReady;
+        const statusMessage = document.getElementById('status-msg');
+        if (statusMessage) {
+            if (!authMethodsReady) statusMessage.textContent = (rmsAuthModuleState === 'failed' || rmsAuthModuleState === 'ready') ? '登入服務載入失敗，請檢查網路後重新整理頁面。' : '正在載入登入服務…';
+            else if (statusMessage.textContent.startsWith('正在載入登入服務') || statusMessage.textContent.startsWith('登入服務載入失敗')) statusMessage.textContent = '';
+        }
         const agreed = document.getElementById('agree-terms').checked;
         const email = document.getElementById('auth-email').value.trim();
         const pass = document.getElementById('auth-pass').value.trim();
@@ -299,7 +323,7 @@ function updateTaipeiClock() {
         const needsCode = authMode === 'register' && !!localStorage.getItem('rms_device_registered');
         const verifyCode = document.getElementById('auth-verify-code')?.value.trim() || '';
         const btn = document.getElementById('auth-submit-btn');
-        if(agreed && email && pass && (authMode !== 'register' || (name && (!needsCode || verifyCode)))) {
+        if(rmsAuthReady && agreed && email && pass && (authMode !== 'register' || (name && (!needsCode || verifyCode)))) {
             btn.disabled = false;
             btn.style.background = "var(--accent)";
             btn.style.color = "#ffffff";
@@ -309,6 +333,20 @@ function updateTaipeiClock() {
             btn.style.color = "#64748b";
         }
     }
+    window.rmsAuthModuleLoaded = function () {
+        rmsAuthModuleState = 'ready';
+        checkAuthUnlock();
+    };
+    window.rmsAuthModuleFailed = function () {
+        rmsAuthModuleState = 'failed';
+        checkAuthUnlock();
+    };
+    window.setTimeout(() => {
+        if (!rmsAuthReady && rmsAuthModuleState === 'loading') {
+            rmsAuthModuleState = 'failed';
+            checkAuthUnlock();
+        }
+    }, 20000);
 
     function rmsAccountEmail(value) {
         const input = String(value || '').trim().toLowerCase();
@@ -323,6 +361,11 @@ function updateTaipeiClock() {
         return error?.message || '登入服務暫時無法使用，請稍後再試。';
     }
     async function handleAuthSubmit() {
+        if (!rmsAuthReady || typeof window.rmsAuthSignIn !== 'function' || typeof window.rmsAuthRegister !== 'function') {
+            rmsAuthModuleState = 'failed';
+            checkAuthUnlock();
+            return;
+        }
         const rawAccount = document.getElementById('auth-email').value.trim();
         const account = rmsAccountEmail(rawAccount);
         const pass = document.getElementById('auth-pass').value.trim();
@@ -3047,7 +3090,9 @@ function updateTaipeiClock() {
             .rms-watermark { position:absolute; z-index:0; left:50%; top:51%; transform:translate(-50%,-50%); white-space:nowrap; font-size:82px; font-weight:700; letter-spacing:10px; color:rgba(128,36,36,.10); }
             .rms-body { position:relative; z-index:1; }
             .rms-head { border-bottom:2px solid #172033; padding-bottom:18px; margin-bottom:24px; }
-            .rms-brand { font-size:25px; font-weight:700; letter-spacing:4px; }
+            .rms-brand { display:flex; align-items:center; gap:12px; font-size:20px; font-weight:700; letter-spacing:0; }
+            .rms-brand-logo { display:block; width:46px; height:46px; object-fit:contain; flex:none; }
+            .rms-brand-name { display:block; }
             .rms-title { margin-top:8px; font-size:14px; letter-spacing:2px; color:#566274; }
             .rms-section-title { font-size:18px; font-weight:700; margin:0 0 14px; }
             .rms-info { width:100%; border-collapse:collapse; font-size:14px; margin-bottom:18px; }
@@ -3072,6 +3117,14 @@ function updateTaipeiClock() {
         </style>${html}`;
         document.body.appendChild(host);
         try {
+            await Promise.all(Array.from(host.querySelectorAll('img')).map(async image => {
+                if (!image.complete) await new Promise((resolve, reject) => {
+                    image.addEventListener('load', resolve, { once: true });
+                    image.addEventListener('error', () => reject(new Error('RMS 標誌載入失敗，請重新整理頁面後再匯出 PDF。')), { once: true });
+                });
+                if (!image.naturalWidth) throw new Error('RMS 標誌載入失敗，請重新整理頁面後再匯出 PDF。');
+                if (image.decode) await image.decode().catch(() => {});
+            }));
             await document.fonts.ready;
             if (window.loadRmsMathJax) {
                 const mathJax = await window.loadRmsMathJax();
@@ -3095,14 +3148,14 @@ function updateTaipeiClock() {
         try {
             const certificateHtml = `<section class="rms-pdf-page">
                 <div class="rms-watermark">正式測驗成績證明</div><div class="rms-body">
-                <header class="rms-head"><div class="rms-brand">多功能線上測驗網</div><div class="rms-title">正式測驗成績證明書　OFFICIAL ASSESSMENT CERTIFICATE</div></header>
+                <header class="rms-head"><div class="rms-brand"><img class="rms-brand-logo" src="assets/img/logo.svg" alt="RMS"><span class="rms-brand-name">RMS多功能線上題測系統</span></div><div class="rms-title">正式測驗成績證明書　OFFICIAL ASSESSMENT CERTIFICATE</div></header>
                 <h1 class="rms-section-title">測驗成績證明</h1>
                 <table class="rms-info"><tr><td class="label">證明書編號</td><td>${escapeHtml(certificateNumber)}</td></tr><tr><td class="label">核發日期</td><td>${escapeHtml(`${getRocDateString()} ${new Date().toLocaleString('zh-TW', { hour12: false })}`)}</td></tr><tr><td class="label">考生姓名</td><td>${escapeHtml(username)}</td></tr><tr><td class="label">測驗科目</td><td>${escapeHtml(subject)}</td></tr><tr><td class="label">測驗代碼</td><td>${escapeHtml(document.getElementById('quiz-code')?.value.trim() || 'test01')}</td></tr></table>
                 <div class="rms-score"><span class="rms-score-label">測驗總成績</span><span class="rms-score-number">${escapeHtml(formatText('res-score') || '0')}</span><span class="rms-score-label">分</span><div class="rms-score-meta">答對 ${escapeHtml(formatText('res-correct'))} 題<br>錯題 ${escapeHtml(formatText('res-orange'))} 題<br><b>${escapeHtml(formatText('res-pass-label'))}</b></div></div>
                 <table class="rms-info"><tr><td class="label">開始時間</td><td>${escapeHtml(formatText('res-start-time'))}</td></tr><tr><td class="label">結束時間</td><td>${escapeHtml(formatText('res-end-time'))}</td></tr><tr><td class="label">作答時間</td><td>${escapeHtml(formatText('res-duration'))}</td></tr><tr><td class="label">防弊檢核</td><td>${escapeHtml(formatText('res-cheated'))}</td></tr>${addonCode ? `<tr><td class="label">附加憑證代碼</td><td>${escapeHtml(addonCode)}</td></tr>` : ''}</table>
-                <p class="rms-declaration">本證明書由多功能線上測驗網依測驗紀錄核發，證明 ${escapeHtml(username)} 於上述時間完成「${escapeHtml(subject)}」測驗。證明書編號、核發時間及成績資料應以系統驗證結果為準。</p>
-                <div class="rms-bottom"><div class="rms-issuer"><b>核發單位資訊</b><br>多功能線上測驗網<br>驗證碼：${escapeHtml(certificateNumber)}<br>請由核發單位系統查驗本證明書真偽。</div><div class="rms-stamp"><div class="rms-stamp-title">正式印章蓋章處</div><div class="rms-stamp-note">請於此處加蓋正本印章</div></div></div>
-                <div class="rms-footer">證明書編號 ${escapeHtml(certificateNumber)} ・ ${escapeHtml(subject)}</div>
+                <p class="rms-declaration">本證明書由 RMS多功能線上題測系統依測驗紀錄核發，證明 ${escapeHtml(username)} 於上述時間完成「${escapeHtml(subject)}」測驗。證明書編號、核發時間及成績資料應以系統驗證結果為準。</p>
+                <div class="rms-bottom"><div class="rms-issuer"><b>核發單位資訊</b><br>RMS多功能線上題測系統<br>驗證碼：${escapeHtml(certificateNumber)}<br>請由核發單位系統查驗本證明書真偽。</div><div class="rms-stamp"><div class="rms-stamp-title">正式印章蓋章處</div><div class="rms-stamp-note">請於此處加蓋正本印章</div></div></div>
+                <div class="rms-footer">RMS多功能線上題測系統｜證明書編號 ${escapeHtml(certificateNumber)} ・ ${escapeHtml(subject)}</div>
                 </div></section>`;
             const pageImages = [await renderRmsPdfHtml(certificateHtml)];
             if (includeWrong && originalWrongQuestions.length > 0) {
@@ -3113,7 +3166,7 @@ function updateTaipeiClock() {
                     const submitted = answerParts(q, item.rawAnswer, false), correct = answerParts(q, null, true);
                     cards.push(`<article class="rms-wrong-card"><div class="rms-q">第 ${item.index + 1} 題：${escapeHtml(q.q || '')}</div>${svg ? `<div class="rms-svg">${svg}</div>` : ''}<div>選項：${escapeHtml(Array.isArray(q.o) ? q.o.join(' ｜ ') : '非選擇題')}</div><div class="rms-answer-wrong">你的答案：${escapeHtml(submitted.answer)} ${submitted.content}</div><div class="rms-answer-right">正確答案：${escapeHtml(correct.answer)} ${correct.content}</div></article>`);
                 }
-                pageImages.push(await renderRmsPdfHtml(`<section class="rms-pdf-page"><div class="rms-watermark">正式測驗成績證明</div><div class="rms-body"><header class="rms-head"><div class="rms-brand">多功能線上測驗網</div><div class="rms-title">錯題解析與參考答案</div></header>${cards.join('')}<div class="rms-footer">${escapeHtml(subject)}</div></div></section>`));
+                pageImages.push(await renderRmsPdfHtml(`<section class="rms-pdf-page"><div class="rms-watermark">正式測驗成績證明</div><div class="rms-body"><header class="rms-head"><div class="rms-brand"><img class="rms-brand-logo" src="assets/img/logo.svg" alt="RMS"><span class="rms-brand-name">RMS多功能線上題測系統</span></div><div class="rms-title">錯題解析與參考答案</div></header>${cards.join('')}<div class="rms-footer">RMS多功能線上題測系統｜${escapeHtml(subject)}</div></div></section>`));
             }
             const { PDFDocument } = PDFLib;
             const pdfDoc = await PDFDocument.create();
