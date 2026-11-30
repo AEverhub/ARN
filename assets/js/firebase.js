@@ -1,6 +1,5 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-analytics.js";
-    import { getDatabase, ref, set, get, child, remove, runTransaction } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+import { initializeApp, getAnalytics } from "../../vendor/firebase.js";
+    import { getDatabase, ref, set, get, child, remove, runTransaction, getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "../../vendor/firebase.js";
 
     const firebaseConfig = {
         authDomain: "rms-quiz-system-dbserver.firebaseapp.com",
@@ -16,6 +15,35 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
     let analytics = null;
     try { analytics = getAnalytics(app); } catch (analyticsError) { console.warn('Analytics 初始化略過：', analyticsError); }
     const db = getDatabase(app);
+    const auth = getAuth(app);
+    const AUTH_SUFFIX = '@rms.com';
+    const normalizeRmsEmail = value => {
+        const input = String(value || '').trim().toLowerCase();
+        return input.includes('@') ? input : `${input}${AUTH_SUFFIX}`;
+    };
+    window.rmsAuthCurrentUser = () => auth.currentUser;
+    window.rmsAuthSignIn = async (value, password) => {
+        const result = await signInWithEmailAndPassword(auth, normalizeRmsEmail(value), password);
+        return result.user;
+    };
+    window.rmsAuthRegister = async (value, password, displayName = '') => {
+        const result = await createUserWithEmailAndPassword(auth, normalizeRmsEmail(value), password);
+        if (displayName) await updateProfile(result.user, { displayName });
+        return result.user;
+    };
+    window.rmsAuthUpsertProfile = async (user, displayName = '') => {
+        if (!user?.uid || !user.email) return;
+        const profileRef = ref(db, `rmsweb/users/${user.uid}`);
+        const snapshot = await get(profileRef);
+        const previous = snapshot.exists() ? snapshot.val() : {};
+        await set(profileRef, {
+            username: user.email.replace(/@rms\.com$/i, ''),
+            name: displayName || previous.name || user.displayName || user.email.split('@')[0],
+            createdAt: previous.createdAt || Date.now()
+        });
+    };
+    window.rmsAuthSignOut = () => auth.signOut();
+    onAuthStateChanged(auth, () => window.rmsAuthNotify?.());
     // 不在 HTML 保存任何 AI Secret；全域 Key 應放在 Cloud Functions Secret Manager。
     window.EMBEDDED_GEMINI_API_KEY = '';
     window.EMBEDDED_GEMINI_MODEL = 'gemini-2.5-flash';
@@ -541,6 +569,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
             }
             window.initFirebaseData(data);
             if (window.__rmsFeatureData) window.__rmsFeatureData(data || {});
+            window.rmsAuthNotify?.();
         } else {
             const initialData = {
                 users: [],
@@ -570,6 +599,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
             set(ref(db, 'system_data'), initialData);
             window.initFirebaseData(initialData);
             if (window.__rmsFeatureData) window.__rmsFeatureData(initialData || {});
+            window.rmsAuthNotify?.();
         }
     }).catch((error) => {
         console.error("Firebase 讀取失敗，降級使用空資料: ", error);

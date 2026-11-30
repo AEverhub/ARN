@@ -207,6 +207,23 @@ function updateTaipeiClock() {
         }
     }
 
+    window.rmsAuthNotify = function () {
+        const authUser = window.rmsAuthCurrentUser?.();
+        if (!authUser || !Array.isArray(globalUsersDB)) return;
+        let user = globalUsersDB.find(u => u.uid === authUser.uid || u.email === authUser.email);
+        if (!user) {
+            user = { email: authUser.email, uid: authUser.uid, name: authUser.displayName || authUser.email.split('@')[0], role: 'user', disabled: false, banReason: '', isNameLocked: false };
+            globalUsersDB.push(user);
+            saveToFirebase('users', globalUsersDB);
+        } else {
+            user.email = authUser.email;
+            user.uid = authUser.uid;
+            if (!user.name && authUser.displayName) user.name = authUser.displayName;
+        }
+        currentUser = user;
+        localStorage.setItem('rms_device_registered', user.email);
+        if (!document.getElementById('login-screen')?.classList.contains('hidden')) postLoginSetup();
+    };
     function checkAutoLogin() {
         const registeredEmail = localStorage.getItem('rms_device_registered');
         if (registeredEmail) {
@@ -290,33 +307,65 @@ function updateTaipeiClock() {
         }
     }
 
-    function handleAuthSubmit() {
-        const email = document.getElementById('auth-email').value.trim();
+    function rmsAccountEmail(value) {
+        const input = String(value || '').trim().toLowerCase();
+        return input.includes('@') ? input : `${input}@rms.com`;
+    }
+    function rmsAuthErrorMessage(error) {
+        const code = error?.code || '';
+        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') return '帳號或密碼錯誤！';
+        if (code === 'auth/user-not-found') return '查無此帳號，請先切換至註冊。';
+        if (code === 'auth/email-already-in-use') return '此帳號已經註冊，請切換至登入。';
+        if (code === 'auth/weak-password') return '密碼至少需要 6 個字元。';
+        return error?.message || '登入服務暫時無法使用，請稍後再試。';
+    }
+    async function handleAuthSubmit() {
+        const rawAccount = document.getElementById('auth-email').value.trim();
+        const account = rmsAccountEmail(rawAccount);
         const pass = document.getElementById('auth-pass').value.trim();
         const nameInput = document.getElementById('auth-name').value.trim();
         const verifyInput = document.getElementById('auth-verify-code').value.trim();
-        if (!email || !pass) return alert('請填寫完整信箱與密碼！');
-        const existing = globalUsersDB.find(u => u.email === email);
-        if (authMode === 'register') {
-            if (localStorage.getItem('rms_device_registered') && verifyInput !== systemVerifyCode) return alert('此設備已有註冊紀錄，請輸入管理員設定的重複註冊許可碼！');
-            if (existing) return alert('此信箱已經註冊，請切換至登入。');
-            if (!nameInput) return alert('註冊時請填寫考生姓名！');
-            const user = { email, pass, name: nameInput, role:'user', disabled:false, banReason:'', isNameLocked:false };
-            globalUsersDB.push(user);
-            saveToFirebase('users', globalUsersDB);
+        if (!rawAccount || !pass) return alert('請填寫完整帳號與密碼！');
+        const existing = globalUsersDB.find(u => u.email === rawAccount || u.email === account || u.uid === rawAccount);
+        try {
+            let authUser;
+            if (authMode === 'register') {
+                if (localStorage.getItem('rms_device_registered') && verifyInput !== systemVerifyCode) return alert('此設備已有註冊紀錄，請輸入管理員設定的重複註冊許可碼！');
+                if (existing) return alert('此帳號已經註冊，請切換至登入。');
+                if (!nameInput) return alert('註冊時請填寫考生姓名！');
+                authUser = await window.rmsAuthRegister(account, pass, nameInput);
+            } else {
+                try {
+                    authUser = await window.rmsAuthSignIn(account, pass);
+                } catch (error) {
+                    // A legacy ARN record can be migrated once, using its existing password.
+                    if (error?.code === 'auth/user-not-found' && existing?.pass && existing.pass === pass) {
+                        authUser = await window.rmsAuthRegister(account, pass, existing.name || account.split('@')[0]);
+                    } else {
+                        throw error;
+                    }
+                }
+            }
+            let user = existing || { email: account, name: nameInput || authUser.displayName || account.split('@')[0], role: 'user', disabled: false, banReason: '', isNameLocked: false };
+            user.email = account;
+            user.uid = authUser.uid;
+            if (!user.name) user.name = authUser.displayName || account.split('@')[0];
+            await window.rmsAuthUpsertProfile?.(authUser, user.name).catch(error => console.warn('RMS 會員資料同步略過：', error));
             currentUser = user;
-        } else {
-            if (!existing) return alert('查無此帳號，請先切換至註冊。');
-            if (existing.pass !== pass) return alert('密碼錯誤！');
-            currentUser = existing;
-        }
-        localStorage.setItem('rms_device_registered', email);
-        if (currentUser.disabled && currentUser.role !== 'admin') {
-            syncPointsBankAfterLogin();
-            alert('注意：您的帳號目前處於遭到停用狀態！');
-            switchView('chat');
-        } else {
-            postLoginSetup();
+            const index = globalUsersDB.indexOf(existing);
+            if (index < 0) globalUsersDB.push(user);
+            saveToFirebase('users', globalUsersDB);
+            localStorage.setItem('rms_device_registered', account);
+            if (currentUser.disabled && currentUser.role !== 'admin') {
+                syncPointsBankAfterLogin();
+                alert('注意：您的帳號目前處於遭到停用狀態！');
+                switchView('chat');
+            } else {
+                postLoginSetup();
+            }
+        } catch (error) {
+            console.error('Firebase Authentication 登入失敗：', error);
+            alert(rmsAuthErrorMessage(error));
         }
     }
 
