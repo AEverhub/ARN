@@ -2,7 +2,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-analytics.js";
     import { getDatabase, ref, set, get, child, remove, runTransaction } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-functions.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyAdyumqIGFQNJYnlhEUGe_b7NMSdBQNsMA",
@@ -25,6 +24,27 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
         const input = String(value || '').trim().toLowerCase();
         return input.includes('@') ? input : `${input}${AUTH_SUFFIX}`;
     };
+    const POINTS_PENDING_REQUESTS_KEY = 'arn_points_pending_requests_v1';
+    function preparePointsRequest(action, payload, uid) {
+        if (!['buy', 'transfer'].includes(action)) return null;
+        const signature = JSON.stringify([uid, action, payload]);
+        let cache = {};
+        try { cache = JSON.parse(localStorage.getItem(POINTS_PENDING_REQUESTS_KEY) || '{}'); } catch (error) {}
+        const id = cache[signature] || `arn_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
+        cache[signature] = id;
+        const keys = Object.keys(cache);
+        if (keys.length > 100) keys.slice(0, keys.length - 100).forEach(key => delete cache[key]);
+        try { localStorage.setItem(POINTS_PENDING_REQUESTS_KEY, JSON.stringify(cache)); } catch (error) {}
+        return { signature, id, payload: { ...payload, requestId: id } };
+    }
+    function clearPointsRequest(request) {
+        if (!request) return;
+        try {
+            const cache = JSON.parse(localStorage.getItem(POINTS_PENDING_REQUESTS_KEY) || '{}');
+            if (cache[request.signature] === request.id) delete cache[request.signature];
+            localStorage.setItem(POINTS_PENDING_REQUESTS_KEY, JSON.stringify(cache));
+        } catch (error) {}
+    }
     window.rmsAuthCurrentUser = () => auth.currentUser;
     window.rmsAuthSignIn = async (value, password) => {
         const result = await signInWithEmailAndPassword(auth, normalizeRmsEmail(value), password);
@@ -163,12 +183,33 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
         return { allowed: result.committed, usage: result.snapshot.val() || null };
     };
 
-    const pointsBankCallable = httpsCallable(getFunctions(app, 'asia-southeast1'), 'pointsBankApi');
     window.fbPointsBankAction = async function(action, payload = {}) {
         if (!auth.currentUser) throw new Error('請先登入後再操作積分銀行。');
-        const safePayload = { ...payload };
+        const core = window.PointsBankCore;
+        if (!core?.cleanPointsBank || !core?.doPointsAction) throw new Error('積分銀行交易核心尚未載入，請重新整理頁面。');
+        const authUser = auth.currentUser;
+        const actorEmail = String(authUser.email || '').trim();
+        const actorRole = actorEmail.toLowerCase() === 'admin@rms.com' ? 'admin' : 'user';
+        const pendingRequest = preparePointsRequest(action, payload, authUser.uid);
+        const safePayload = { ...(pendingRequest?.payload || payload) };
+        safePayload.email = actorEmail;
+        safePayload.actorRole = actorRole;
+        safePayload.actorEmail = actorRole === 'admin' ? actorEmail : '';
         delete safePayload.treasuryEmail;
-        return (await pointsBankCallable({ action, payload: safePayload })).data;
+        let outcome = { ok: false, reason: 'transaction_not_committed' };
+        const now = Date.now();
+        const transaction = await runTransaction(ref(db, 'system_data/pointsBank'), current => {
+            const bank = core.cleanPointsBank(current);
+            const before = JSON.stringify(bank);
+            outcome = core.doPointsAction(bank, action, safePayload, now);
+            const stateChanged = JSON.stringify(bank) !== before;
+            if (!outcome.ok && !stateChanged) return;
+            if (!outcome.changed && !stateChanged) return;
+            return bank;
+        }, { applyLocally: false });
+        const state = core.cleanPointsBank(transaction.snapshot.val());
+        if (outcome.ok && (outcome.changed || outcome.replayed)) clearPointsRequest(pendingRequest);
+        return { ...outcome, committed: transaction.committed, state };
     };
 
     const dbRef = ref(db);

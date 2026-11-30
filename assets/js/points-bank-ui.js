@@ -1,4 +1,4 @@
-/* 積分銀行 UI 與流程；帳本交易由受信任的 Firebase Callable Functions 執行。 */
+/* 積分銀行 UI 與流程；目前由前端 RTDB 原子交易執行，並非受信任的伺服器帳本。 */
 let pointsBankSyncPromise = null;
 let pointsBankSyncEmail = null;
 
@@ -280,6 +280,7 @@ function pointsActionMessage(result) {
         missing_code: '題庫資料不完整，請重新載入。',
         invalid_recipient: '收款帳號無效，不能轉給自己。',
         invalid_amount: '請輸入大於 0 的有效點數。',
+        invalid_request_id: '交易識別碼無效，請重試。',
         invalid_reason: '請填寫銀行調度理由。',
         invalid_grant: '發放資料無效；限時積分需要晚於現在的到期時間。',
         insufficient: `可用積分不足（本次扣款方式可用 ${formatPoints(result.balance || 0)} 點）。`,
