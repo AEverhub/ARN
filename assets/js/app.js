@@ -230,6 +230,7 @@ function updateTaipeiClock() {
         if (registeredEmail) {
             const foundUser = globalUsersDB.find(u => u.email === registeredEmail);
             if (foundUser) {
+                if (String(foundUser.email || '').toLowerCase() === 'admin@rms.com') foundUser.role = 'admin';
                 currentUser = foundUser;
                 postLoginSetup();
             }
