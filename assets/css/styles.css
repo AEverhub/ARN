@@ -1037,3 +1037,52 @@
 .pdf-document .pdf-page-break { border-top:1px solid #cbd5e1; }
 .pdf-document .stamp-page-header { color:#172033 !important; border-bottom-color:#b91c1c; }
 @media(max-width:600px){ .quick-nav { grid-template-columns:repeat(2,1fr); gap:8px; } .quick-nav button { min-height:52px; font-size:.88em; } }
+
+
+/* RMS 官網登入視覺：只套用於 ARN 登入卡片，題測其他頁面維持原樣。 */
+#login-screen.rms-auth-login {
+    max-width: 440px;
+    margin: 26px auto 38px;
+    padding: 30px 28px 28px;
+    color: #e8edf3;
+    text-align: center;
+    background: rgba(18, 20, 24, .94);
+    border: 1px solid rgba(216, 222, 229, .18);
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .32);
+}
+#login-screen.rms-auth-login .rms-auth-brand {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    color: #e8edf3;
+    font: 700 18px/1 Arial, sans-serif;
+    letter-spacing: .12em;
+    border: 1px solid rgba(90, 200, 250, .8);
+    border-radius: 50%;
+    box-shadow: 0 0 24px rgba(90, 200, 250, .2), inset 0 0 24px rgba(142, 125, 255, .12);
+}
+#login-screen.rms-auth-login .rms-auth-ring { position: absolute; inset: -7px; border: 1px solid transparent; border-top-color: #5ac8fa; border-right-color: #8e7dff; border-radius: 50%; transform: rotate(-22deg); }
+#login-screen.rms-auth-login .rms-auth-ring-b { inset: -13px; border-top-color: rgba(216, 222, 229, .45); border-right-color: transparent; border-bottom-color: rgba(90, 200, 250, .55); transform: rotate(38deg); }
+#login-screen.rms-auth-login .rms-auth-kicker { margin: 0 0 8px; color: #8c98a8; font-size: .68rem; letter-spacing: .18em; }
+#login-screen.rms-auth-login #auth-title { color: #f4f7fa; font-size: clamp(1.7rem, 4vw, 2.1rem); letter-spacing: -.01em; margin: 0 0 8px; }
+#login-screen.rms-auth-login .login-subtitle { color: #aab4c1 !important; margin: 0 0 22px !important; }
+#login-screen.rms-auth-login .auth-mode-tabs { gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid rgba(216, 222, 229, .12); border-radius: 12px; background: rgba(255, 255, 255, .06); }
+#login-screen.rms-auth-login .auth-mode-tab { min-height: 42px; border: 0; border-radius: 8px; background: transparent; color: #aab4c1; }
+#login-screen.rms-auth-login .auth-mode-tab.active { color: #eef7ff; background: linear-gradient(135deg, rgba(90, 200, 250, .32), rgba(142, 125, 255, .28)); box-shadow: 0 4px 18px rgba(0, 0, 0, .2); }
+#login-screen.rms-auth-login .input-group { padding: 22px; text-align: left; background: rgba(255, 255, 255, .055); border: 1px solid rgba(216, 222, 229, .15); border-radius: 16px; box-shadow: none; }
+#login-screen.rms-auth-login .field-label { color: #d8dee5; }
+#login-screen.rms-auth-login .code-input { color: #eef2f7; background: rgba(7, 10, 14, .72); border: 1px solid rgba(216, 222, 229, .24); border-radius: 9px; }
+#login-screen.rms-auth-login .code-input::placeholder { color: #7d8998; }
+#login-screen.rms-auth-login .code-input:focus { border-color: #5ac8fa; box-shadow: 0 0 0 3px rgba(90, 200, 250, .14); }
+#login-screen.rms-auth-login .field-hint, #login-screen.rms-auth-login .uid-hint { color: #8c98a8; }
+#login-screen.rms-auth-login h3 { color: #d8dee5; }
+#login-screen.rms-auth-login .terms-toggle-btn { color: #d8dee5; background: transparent; border-color: rgba(216, 222, 229, .25); }
+#login-screen.rms-auth-login .terms-box { color: #aab4c1; background: rgba(7, 10, 14, .5); border-color: rgba(216, 222, 229, .14); }
+#login-screen.rms-auth-login .checkbox-group { color: #aab4c1; }
+#login-screen.rms-auth-login #auth-submit-btn { border-radius: 9px; background: linear-gradient(135deg, #2389bd, #6b5cdf) !important; color: #fff !important; box-shadow: 0 8px 24px rgba(90, 200, 250, .16); }
+#login-screen.rms-auth-login #auth-submit-btn:disabled { background: #3b4654 !important; color: #8c98a8 !important; box-shadow: none; }
+@media (max-width: 600px) { #login-screen.rms-auth-login { margin: 12px 10px 28px; padding: 24px 16px; } #login-screen.rms-auth-login .input-group { padding: 18px 15px; } }
