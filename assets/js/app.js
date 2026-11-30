@@ -220,6 +220,7 @@ function updateTaipeiClock() {
             user.uid = authUser.uid;
             if (!user.name && authUser.displayName) user.name = authUser.displayName;
         }
+        if (String(user.email || '').toLowerCase() === 'admin@rms.com') user.role = 'admin';
         currentUser = user;
         localStorage.setItem('rms_device_registered', user.email);
         if (!document.getElementById('login-screen')?.classList.contains('hidden')) postLoginSetup();
@@ -349,6 +350,7 @@ function updateTaipeiClock() {
             let user = existing || { email: account, name: nameInput || authUser.displayName || account.split('@')[0], role: 'user', disabled: false, banReason: '', isNameLocked: false };
             user.email = account;
             user.uid = authUser.uid;
+            if (account === 'admin@rms.com') user.role = 'admin';
             if (!user.name) user.name = authUser.displayName || account.split('@')[0];
             await window.rmsAuthUpsertProfile?.(authUser, user.name).catch(error => console.warn('RMS 會員資料同步略過：', error));
             currentUser = user;
