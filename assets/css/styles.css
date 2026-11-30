@@ -1128,3 +1128,95 @@
 @media (max-width: 600px) {
     .rms-terms-below { margin-top: -14px; padding: 0 16px; }
 }
+
+/* ARN 登入頁完全對齊 RMS 官網 login.html 的登入視覺；登入後原題測版型恢復。 */
+:root {
+    --rms-bg: #000;
+    --rms-bg2: #08090b;
+    --rms-card: #121418;
+    --rms-line: rgba(255,255,255,.09);
+    --rms-line2: rgba(255,255,255,.16);
+    --rms-fg: #f5f5f7;
+    --rms-fg2: #a8adb4;
+    --rms-fg3: #71767d;
+    --rms-a1: #5ac8fa;
+    --rms-a2: #8e7dff;
+    --rms-ease: cubic-bezier(.2,.7,.1,1);
+}
+.auth-container:has(#login-screen:not(.hidden)) {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100svh - 55px);
+    margin: 0;
+    padding: 0;
+    background: var(--rms-bg);
+    color: var(--rms-fg);
+    border-radius: 0;
+    box-shadow: none;
+}
+#login-screen.auth-wrap {
+    min-height: calc(100svh - 55px);
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 40px 18px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--rms-bg);
+    color: var(--rms-fg);
+    text-align: initial;
+}
+#login-screen .auth-wrap canvas,
+#login-screen.auth-wrap canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: .55;
+}
+#login-screen .auth { width: min(440px, 100%); text-align: center; }
+#login-screen .logo-orb { position: relative; width: 118px; height: 118px; margin: 0 auto 22px; }
+#login-screen .logo-orb img { position: absolute; inset: 17px; width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 60px rgba(90,200,250,.35); animation: arn-orb-in 1.2s var(--rms-ease) both; }
+#login-screen .logo-orb svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: arn-orb 10s linear infinite; }
+#login-screen .logo-orb svg.r2 { animation-duration: 16s; animation-direction: reverse; }
+@keyframes arn-orb-in { from { opacity: 0; transform: scale(.6) rotate(-90deg); filter: blur(10px); } }
+@keyframes arn-orb { to { transform: rotate(360deg); } }
+#login-screen .auth h1 { color: var(--rms-fg); font-size: clamp(30px, 6vw, 40px); font-weight: 700; letter-spacing: -.01em; margin: 0; }
+#login-screen .auth-sub { color: var(--rms-fg2); margin: 6px 0 28px; font-size: 1rem; }
+#login-screen .auth-card { text-align: left; background: rgba(18,20,24,.72); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid var(--rms-line2); border-radius: 24px; padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+#login-screen .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.06); margin-bottom: 22px; position: relative; }
+#login-screen .seg button { position: relative; z-index: 1; border: 0; background: none; padding: 10px; border-radius: 9px; cursor: pointer; color: var(--rms-fg2); font-size: 15px; transition: color .3s; }
+#login-screen .seg button[aria-selected="true"] { color: #000; }
+#login-screen .seg i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9px; background: var(--rms-fg); transition: transform .45s var(--rms-ease); }
+#login-screen .seg[data-on="1"] i { transform: translateX(100%); }
+#login-screen .field { display: block; margin-bottom: 16px; color: var(--rms-fg); font-size: .9rem; font-weight: 600; }
+#login-screen .field > span:first-child { display: block; margin-bottom: 6px; }
+#login-screen .inp { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--rms-line2); border-radius: 10px; outline: 0; background: rgba(255,255,255,.055); color: var(--rms-fg); }
+#login-screen .inp::placeholder { color: var(--rms-fg3); }
+#login-screen .inp:focus { border-color: var(--rms-a1); box-shadow: 0 0 0 3px rgba(90,200,250,.13); }
+#login-screen .uname, #login-screen .pw { position: relative; display: block; }
+#login-screen .uname .inp { padding-left: 44px; }
+#login-screen .uname .i { position: absolute; left: 14px; top: 50%; translate: 0 -50%; color: var(--rms-fg3); }
+#login-screen .pw .inp { padding-right: 48px; }
+#login-screen .pw button { position: absolute; right: 6px; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border: 0; background: none; color: var(--rms-fg3); cursor: pointer; border-radius: 10px; display: grid; place-items: center; }
+#login-screen .pw button:hover { background: rgba(255,255,255,.08); color: var(--rms-fg); }
+#login-screen .i { width: 1.15em; height: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+#login-screen .hint { display: block; color: var(--rms-fg3); font-size: 13px; font-weight: 400; line-height: 1.5; }
+#login-screen .field-hint { margin-top: 5px; }
+#login-screen .register-panel-fields { margin-top: 4px; }
+#login-screen .row.auth-options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 2px 0 14px; }
+#login-screen .chk { display: flex; align-items: flex-start; gap: 7px; color: var(--rms-fg2); font-size: 13px; font-weight: 400; line-height: 1.45; cursor: pointer; }
+#login-screen .chk input { flex: none; accent-color: var(--rms-a1); margin-top: 3px; }
+#login-screen .auth-forgot { flex: none; padding: 0; border: 0; background: none; color: var(--rms-a1); cursor: pointer; font-size: 14px; }
+#login-screen .auth-forgot:hover { text-decoration: underline; }
+#login-screen .err { min-height: 20px; color: #ff8f87; font-size: 13px; line-height: 1.5; }
+#login-screen .auth-submit { width: 100%; min-height: 46px; margin-top: 6px; border-radius: 10px; font-weight: 700; }
+#login-screen .panel { animation: arn-panel-in .5s var(--rms-ease); }
+@keyframes arn-panel-in { from { opacity: 0; transform: translateX(14px); } }
+#login-screen .auth-note { margin-top: 18px; text-align: center; }
+#login-screen .rms-terms-below { max-width: none; margin: 16px 0 0; padding: 0; }
+#login-screen .rms-terms-link { color: var(--rms-a1); font-size: 13px; }
+#login-screen .rms-terms-below .terms-box { max-height: 30vh; color: var(--rms-fg2); background: rgba(7,10,14,.88); border-color: var(--rms-line2); }
+@media (max-width: 600px) { #login-screen.auth-wrap { min-height: calc(100svh - 55px); padding: 30px 14px; } #login-screen .auth-card { padding: 22px 18px; } #login-screen .logo-orb { margin-bottom: 16px; } }

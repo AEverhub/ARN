@@ -42,52 +42,47 @@
 
 <datalist id="quiz-code-options"></datalist>
 
-<div class="container">
-    <div id="login-screen" class="rms-auth-login">
-        <div class="rms-auth-brand" aria-hidden="true"><span class="rms-auth-ring rms-auth-ring-a"></span><span class="rms-auth-ring rms-auth-ring-b"></span><strong>RMS</strong></div>
-        <p class="rms-auth-kicker">RMS ACCOUNT / QUIZ SYSTEM</p>
-        <h2 class="text-center" id="auth-title">歡迎回來</h2>
-        <p id="auth-subtitle" class="login-subtitle" style="text-align:center; color:#526174; font-size:.9em; letter-spacing:.08em; margin:-10px 0 20px;">登入後即可選擇題庫並開始測驗</p>
-        <div class="auth-mode-tabs" role="tablist" aria-label="帳號操作">
-            <button type="button" id="auth-login-tab" class="auth-mode-tab active" role="tab" aria-selected="true" onclick="setAuthMode('login')">登入</button>
-            <button type="button" id="auth-register-tab" class="auth-mode-tab" role="tab" aria-selected="false" onclick="setAuthMode('register')">建立帳號</button>
-        </div>
-        <form id="auth-form" autocomplete="on">
-            <div class="input-group">
-                <label class="field-label" for="auth-email">站內帳號或電子郵件</label>
-                <input type="text" id="auth-email" class="code-input" autocomplete="username" placeholder="例如：你的 UID 或 name@example.com" required>
-                <p class="field-hint">可輸入站內 UID（例如 admin），系統會自動辨識帳號。</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151"/><path d="m2 2 20 20"/></symbol></svg>
 
-                <label class="field-label" for="auth-pass">密碼</label>
-                <div class="password-field">
-                    <input type="password" id="auth-pass" class="code-input" autocomplete="current-password" placeholder="請輸入密碼" required>
-                    <button type="button" id="auth-pass-toggle" class="password-toggle" aria-label="顯示密碼" aria-pressed="false">顯示</button>
-                </div>
-
-                <div id="register-extra-fields" class="hidden">
-                    <label class="field-label" for="auth-name">考生姓名</label>
-                    <input type="text" id="auth-name" class="code-input" autocomplete="name" placeholder="請輸入姓名">
-                    <p class="uid-hint">註冊時請設定姓名；使用者帳號會以 @rms.com 作為系統識別。</p>
-                </div>
-
-                <div id="verification-code-area" class="hidden">
-                    <label class="field-label" for="auth-verify-code">重複註冊驗證碼</label>
-                    <p class="field-hint">此裝置已有註冊紀錄，請輸入管理員提供的驗證碼。</p>
-                    <input type="text" id="auth-verify-code" class="code-input" autocomplete="one-time-code" placeholder="輸入驗證碼">
-                </div>
-
-                <div class="checkbox-group">
-                    <label><input type="checkbox" id="agree-terms" required> 我已閱讀並同意服務條款與隱私資料使用說明</label>
-                </div>
-                <div id="status-msg" style="color:var(--accent); font-size:.85em; margin:10px 0; text-align:left;">正在連線並讀取系統資料…</div>
+<div class="container auth-container">
+    <div id="login-screen" class="auth-wrap">
+        <canvas id="auth-bits" aria-hidden="true"></canvas>
+        <div class="auth">
+            <div class="logo-orb" aria-hidden="true">
+                <svg viewBox="0 0 118 118"><defs><linearGradient id="arn-og" x1="0" x2="1"><stop offset="0" stop-color="#5ac8fa"/><stop offset="1" stop-color="#8e7dff"/></linearGradient></defs><circle cx="59" cy="59" r="56" fill="none" stroke="url(#arn-og)" stroke-width="1.5" stroke-dasharray="60 14 6 14" stroke-linecap="round"/></svg>
+                <svg class="r2" viewBox="0 0 118 118"><circle cx="59" cy="59" r="50" fill="none" stroke="rgba(216,222,229,.35)" stroke-width="1" stroke-dasharray="2 6"/><circle cx="59" cy="9" r="2.5" fill="#5ac8fa"/></svg>
+                <img src="assets/img/logo.svg" alt="RMS">
             </div>
-            <button id="auth-submit-btn" type="submit" class="main-btn" style="background:#cbd5e1; color:#64748b;" disabled>登入</button>
-        </form>
-    </div>
-
-    <div class="rms-terms-below">
-        <button type="button" class="terms-toggle-btn rms-terms-link" onclick="toggleTermsDetails()" aria-controls="terms-details-box" aria-expanded="false">查看服務條款與隱私政策</button>
-                        <div class="terms-box hidden" id="terms-details-box">
+            <h1 id="auth-title">登入 RMS 帳號</h1>
+            <p id="auth-subtitle" class="auth-sub">一個帳號，使用 RMS 所有服務。</p>
+            <div class="auth-card">
+                <div class="seg" role="tablist" aria-label="帳號操作" data-on="0">
+                    <i aria-hidden="true"></i>
+                    <button type="button" id="auth-login-tab" role="tab" aria-selected="true" data-auth-mode="login" onclick="setAuthMode('login')">登入</button>
+                    <button type="button" id="auth-register-tab" role="tab" aria-selected="false" data-auth-mode="register" onclick="setAuthMode('register')">建立帳號</button>
+                </div>
+                <form id="auth-form" class="panel" autocomplete="on" novalidate>
+                    <label class="field"><span>RMS 帳號</span><span class="uname"><svg class="i"><use href="#i-user"/></svg><input type="text" id="auth-email" class="inp" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="你的帳號名稱" required></span><span class="hint field-hint">可輸入站內 UID（例如 admin），系統會自動辨識帳號。</span></label>
+                    <label class="field"><span>密碼</span><span class="pw"><input type="password" id="auth-pass" class="inp" name="password" autocomplete="current-password" placeholder="請輸入密碼" required><button type="button" id="auth-pass-toggle" aria-label="顯示密碼" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
+                    <div id="register-extra-fields" class="hidden register-panel-fields">
+                        <label class="field"><span>顯示名稱</span><input type="text" id="auth-name" class="inp" name="display-name" autocomplete="name" placeholder="請輸入姓名"></label>
+                        <span class="hint">註冊時請設定姓名；使用者帳號會以 @rms.com 作為系統識別。</span>
+                    </div>
+                    <div id="verification-code-area" class="hidden register-panel-fields">
+                        <label class="field"><span>重複註冊驗證碼</span><input type="text" id="auth-verify-code" class="inp" autocomplete="one-time-code" placeholder="輸入驗證碼"></label>
+                        <span class="hint">此裝置已有註冊紀錄，請輸入管理員提供的驗證碼。</span>
+                    </div>
+                    <div class="row auth-options">
+                        <label class="chk"><input type="checkbox" id="agree-terms" required>我已閱讀並同意服務條款</label>
+                        <button type="button" class="lnk auth-forgot" onclick="alert('RMS 帳號沒有綁定 Email，請聯絡網站管理員協助處理。')">忘記密碼？</button>
+                    </div>
+                    <div id="status-msg" class="err" role="alert" aria-live="polite"></div>
+                    <button id="auth-submit-btn" type="submit" class="btn pri auth-submit" disabled>登入</button>
+                </form>
+            </div>
+            <div class="rms-terms-below">
+                <button type="button" class="terms-toggle-btn rms-terms-link" onclick="toggleTermsDetails()" aria-controls="terms-details-box" aria-expanded="false">查看服務條款與隱私政策</button>
+        <div class="terms-box hidden" id="terms-details-box">
                 <p><strong>第一條：學術用途與免責聲明</strong><br>
                 本系統所提供之測驗內容、學術題目及解析僅供學術交流與個人自我評量用途。系統開發方與學術內容提供者已盡力確保內容之正確性，惟不保證所有資訊皆毫無疏漏。若因題目錯誤、系統延遲、評分偏差或其他不可抗力因素導致使用者之正式考試成績、權益 or 決策產生偏差，本系統及開發方概不負任何法律責任與賠償義務。</p>
                 <p><strong>第二條：勘誤回報義務</strong><br>
@@ -99,6 +94,9 @@
                 <p><strong>第六條：外部連結與第三方服務</strong><br>系統可能顯示管理員設定的外部連結或第三方服務。使用者前往外部網域時應自行確認其內容與隱私政策，系統不對外部網站內容負責。</p>
                 <p><strong>第七條：資料保留與管理紀錄</strong><br>為維持系統安全與處理爭議，系統可能保留登入、測驗、留言、申訴、管理操作與裝置相關紀錄，並依系統管理政策進行保存、查詢與匯出。</p>
             </div>
+            </div>
+            <p class="hint auth-note">RMS 帳號是站內帳號，不需要 Email。請妥善保管密碼。</p>
+        </div>
     </div>
 
     <div id="quiz-entry-area" class="hidden" style="margin-top:0;">

@@ -252,12 +252,13 @@ function updateTaipeiClock() {
         const isRegister = authMode === 'register';
         document.getElementById('auth-login-tab').classList.toggle('active', !isRegister);
         document.getElementById('auth-register-tab').classList.toggle('active', isRegister);
+        document.querySelector('#login-screen .seg')?.setAttribute('data-on', isRegister ? '1' : '0');
         document.getElementById('auth-login-tab').setAttribute('aria-selected', String(!isRegister));
         document.getElementById('auth-register-tab').setAttribute('aria-selected', String(isRegister));
-        document.getElementById('auth-title').innerText = isRegister ? '建立帳號' : '歡迎回來';
-        document.getElementById('auth-subtitle').textContent = isRegister ? '建立帳號後即可選擇題庫並開始測驗' : '登入後即可選擇題庫並開始測驗';
-        document.getElementById('auth-submit-btn').textContent = isRegister ? '建立帳號並登入' : '登入';
-        document.getElementById('auth-email').placeholder = '輸入站內 UID 或電子郵件';
+        document.getElementById('auth-title').innerText = isRegister ? '建立 RMS 帳號' : '登入 RMS 帳號';
+        document.getElementById('auth-subtitle').textContent = isRegister ? '只要帳號名稱和密碼，不需要 Email。' : '一個帳號，使用 RMS 所有服務。';
+        document.getElementById('auth-submit-btn').textContent = isRegister ? '建立 RMS 帳號' : '登入';
+        document.getElementById('auth-email').placeholder = '你的帳號名稱';
         document.getElementById('auth-pass').autocomplete = isRegister ? 'new-password' : 'current-password';
         document.getElementById('register-extra-fields').classList.toggle('hidden', !isRegister);
         const needsCode = isRegister && !!localStorage.getItem('rms_device_registered');
@@ -280,7 +281,7 @@ function updateTaipeiClock() {
         const input = document.getElementById('auth-pass');
         const reveal = input.type === 'password';
         input.type = reveal ? 'text' : 'password';
-        document.getElementById('auth-pass-toggle').textContent = reveal ? '隱藏' : '顯示';
+        document.getElementById('auth-pass-toggle').querySelector('use')?.setAttribute('href', reveal ? '#i-eye-off' : '#i-eye');
         document.getElementById('auth-pass-toggle').setAttribute('aria-pressed', String(reveal));
         document.getElementById('auth-pass-toggle').setAttribute('aria-label', reveal ? '隱藏密碼' : '顯示密碼');
     });
