@@ -1,983 +1,125 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-
+<!doctype html>
+<html lang="zh-Hant" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>測驗系統-網頁版(Web ST) -V5-Pro</title>
-
-    <script src="assets/js/mathjax-config.js"></script>
-    <!-- 正式 PDF 先由瀏覽器排版成圖片，再嵌入 PDF，確保 Android PDF 閱讀器中文字不亂碼。 -->
-
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261123-reading-passages">
-    <link rel="stylesheet" href="assets/css/mbti.css">
-    <link rel="stylesheet" href="assets/css/points-bank.css?v=20261123-bank-balance-adjustment">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RMS智慧科技</title>
+<meta name="description" content="RMS智慧科技：從晶片與人工智慧出發，打造火箭、衛星與高階機器人。">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RMS智慧科技">
+<meta property="og:title" content="RMS智慧科技">
+<meta property="og:description" content="RMS智慧科技：從晶片與人工智慧出發，打造火箭、衛星與高階機器人。">
+<meta property="og:image" content="assets/img/og-image.png">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo.svg">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script type="module" src="assets/js/pages/home.js?v=1"></script>
 </head>
-<body oncontextmenu="return false">
-
-<header class="top-navbar">
-    <div class="taipei-clock" id="taipei-clock">
-        <span>台北時間: 載入中...</span>
+<body data-page="index">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-binary" viewBox="0 0 24 24"><rect x="14" y="14" width="4" height="6" rx="2" /> <rect x="6" y="4" width="4" height="6" rx="2" /> <path d="M6 20h4" /> <path d="M14 10h4" /> <path d="M6 14h2v6" /> <path d="M14 4h2v6" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M12 13v8" /> <path d="M5 16.75A7 7 0 1115.71 9h1.79a4.5 4.5 0 011.5 8.742" /> <path d="m9 16 3-3 3 3" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" /> <path d="m21 3-9 9" /> <path d="M15 3h6v6" /></symbol></svg>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="gnav"><nav class="wrap" aria-label="主選單">
+<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>RMS智慧科技</span></a>
+<ul class="nlinks" id="nlinks"><li><a href="index.html" aria-current="page">首頁</a></li><li><a href="about.html">關於我們</a></li><li><a href="products.html">產品與技術</a></li><li><a href="news.html">最新消息</a></li><li><a href="tools.html">工具</a></li><li><a href="contact.html">聯絡我們</a></li></ul>
+<div class="acct" id="acct"><a class="acct-btn" href="login.html"><svg class="i"><use href="#i-user"/></svg><span class="nm">登入</span></a></div>
+<button class="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="nlinks"><span></span><span></span></button>
+</nav></header>
+<main id="main">
+<section class="hero">
+  <canvas id="bits" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow rv"><img src="assets/img/logo.svg" alt="">R M S 智 慧 科 技</div>
+    <h1 id="heroT">掌握 0 與 1，
+就能掌握全世界。</h1>
+    <p id="heroS" class="rv" style="--d:6">從晶片與人工智慧出發，一路做到火箭、衛星與高階機器人。</p>
+    <div class="row rv" style="--d:8">
+      <a class="btn pri" href="products.html">探索產品 <svg class="i"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn ghost" href="tools.html?t=rackforge">免費使用 RackForge</a>
     </div>
-    <div class="menu-container">
-        <button class="mail-quick-btn" id="mail-quick-btn" onclick="switchView('mail')" aria-label="站內郵件">✉<span id="mail-unread-badge" class="mail-unread-badge hidden">0</span></button>
-        <button class="menu-btn" id="top-menu-btn" onclick="toggleMenu()">
-            <span>選單 MENU</span>
-        </button>
-        <div class="dropdown-menu" id="dropdown-menu">
-            <div class="dropdown-item" onclick="switchView('login')">測驗首頁</div>
-            <div class="dropdown-item" onclick="switchView('account')">帳號中心</div>
-            <div class="dropdown-item" onclick="switchView('mail')">站內郵件</div>
-            <div class="dropdown-item" onclick="switchView('contest')">競賽／考試</div>
-            <div class="dropdown-item" onclick="openLocalApiModal()">本地 API 配置</div>
-            <div class="dropdown-item" id="menu-lobby-item" onclick="switchView('chat')">異常回覆</div>
-            <div class="dropdown-item" id="menu-board-item" onclick="switchView('board')">留言板</div>
-            <div class="dropdown-item" id="menu-links-item" onclick="switchView('external')">前往其他網域</div>
-            <div class="dropdown-item" id="menu-export-item" onclick="switchView('admin'); setTimeout(()=>document.getElementById('admin-section-export')?.scrollIntoView({behavior:'smooth'}),100);" style="display:none;">文件輸出</div>
-            <div class="dropdown-item" id="menu-admin-item" onclick="switchView('admin')" style="display:none;">管理面板</div>
-            <div class="dropdown-item danger" onclick="openLogoutModal()">登出帳號</div>
-        </div>
-    </div>
-</header>
-
-<datalist id="quiz-code-options"></datalist>
-
-<div class="container">
-    <div id="login-screen">
-        <h2 class="text-center" id="auth-title">歡迎回來</h2>
-        <p id="auth-subtitle" class="login-subtitle" style="text-align:center; color:#526174; font-size:.9em; letter-spacing:.08em; margin:-10px 0 20px;">登入後即可選擇題庫並開始測驗</p>
-        <div class="auth-mode-tabs" role="tablist" aria-label="帳號操作">
-            <button type="button" id="auth-login-tab" class="auth-mode-tab active" role="tab" aria-selected="true" onclick="setAuthMode('login')">登入</button>
-            <button type="button" id="auth-register-tab" class="auth-mode-tab" role="tab" aria-selected="false" onclick="setAuthMode('register')">建立帳號</button>
-        </div>
-        <form id="auth-form" autocomplete="on">
-            <div class="input-group">
-                <label class="field-label" for="auth-email">站內帳號或電子郵件</label>
-                <input type="text" id="auth-email" class="code-input" autocomplete="username" placeholder="例如：你的 UID 或 name@example.com" required>
-                <p class="field-hint">可輸入站內 UID（例如 admin），系統會自動辨識帳號。</p>
-
-                <label class="field-label" for="auth-pass">密碼</label>
-                <div class="password-field">
-                    <input type="password" id="auth-pass" class="code-input" autocomplete="current-password" placeholder="請輸入密碼" required>
-                    <button type="button" id="auth-pass-toggle" class="password-toggle" aria-label="顯示密碼" aria-pressed="false">顯示</button>
-                </div>
-
-                <div id="register-extra-fields" class="hidden">
-                    <label class="field-label" for="auth-name">考生姓名</label>
-                    <input type="text" id="auth-name" class="code-input" autocomplete="name" placeholder="請輸入姓名">
-                    <p class="uid-hint">註冊時請設定姓名；使用者帳號會以 @rms.com 作為系統識別。</p>
-                </div>
-
-                <div id="verification-code-area" class="hidden">
-                    <label class="field-label" for="auth-verify-code">重複註冊驗證碼</label>
-                    <p class="field-hint">此裝置已有註冊紀錄，請輸入管理員提供的驗證碼。</p>
-                    <input type="text" id="auth-verify-code" class="code-input" autocomplete="one-time-code" placeholder="輸入驗證碼">
-                </div>
-
-                <h3>使用者服務條款</h3>
-                <button type="button" class="terms-toggle-btn" onclick="toggleTermsDetails()" aria-controls="terms-details-box" aria-expanded="false">查看完整服務條款</button>
-                <div class="terms-box hidden" id="terms-details-box">
-                <p><strong>第一條：學術用途與免責聲明</strong><br>
-                本系統所提供之測驗內容、學術題目及解析僅供學術交流與個人自我評量用途。系統開發方與學術內容提供者已盡力確保內容之正確性，惟不保證所有資訊皆毫無疏漏。若因題目錯誤、系統延遲、評分偏差或其他不可抗力因素導致使用者之正式考試成績、權益 or 決策產生偏差，本系統及開發方概不負任何法律責任與賠償義務。</p>
-                <p><strong>第二條：勘誤回報義務</strong><br>
-                使用者於測驗過程中，如發現任何題目敘述錯誤、選項爭議、公式渲染異常或解析謬誤，有義務立即紀錄該題資訊並聯絡系統開發人員進行回報，以利系統持續維護。使用者不得利用已知錯誤進行惡意刷分或散佈不實言論。使用本題庫及表示您已經確認並了解題庫可能出錯並且不會將題庫作為主要工具使用，落因題庫系統問題一律概不負責。</p>
-                <p><strong>第三條：IP 位址存取與紀錄授權</strong><br>
-                為維護系統公平性、安全驗證及防範惡意作弊或攻擊行為，使用者同意並授權本系統於測驗期間自動存取、讀取並紀錄使用者之網際網路協定位址（IP 位址）、裝置資訊及平台載具數據。該資訊僅用於測驗報告生成與防弊核驗，不作其他商業用途。</p>
-                <p><strong>第四條：帳號與辨識碼</strong><br>每個帳號由系統建立唯一系統辨識碼。使用者不得冒用、轉讓、共享或試圖修改他人帳號資料；管理員得依管理規範停用、限制或復原帳號。</p>
-                <p><strong>第五條：公開留言與內容管理</strong><br>使用者對留言內容負責。系統得為防止詐騙、騷擾、暴力、歧視、違法或不當內容而進行文字過濾，並得由管理員編輯、隱藏、刪除或限制留言及回覆。</p>
-                <p><strong>第六條：外部連結與第三方服務</strong><br>系統可能顯示管理員設定的外部連結或第三方服務。使用者前往外部網域時應自行確認其內容與隱私政策，系統不對外部網站內容負責。</p>
-                <p><strong>第七條：資料保留與管理紀錄</strong><br>為維持系統安全與處理爭議，系統可能保留登入、測驗、留言、申訴、管理操作與裝置相關紀錄，並依系統管理政策進行保存、查詢與匯出。</p>
-            </div>
-                <div class="checkbox-group">
-                    <label><input type="checkbox" id="agree-terms" required> 我已閱讀並同意服務條款與隱私資料使用說明</label>
-                </div>
-                <div id="status-msg" style="color:var(--accent); font-size:.85em; margin:10px 0; text-align:left;">正在連線並讀取系統資料…</div>
-            </div>
-            <button id="auth-submit-btn" type="submit" class="main-btn" style="background:#cbd5e1; color:#64748b;" disabled>登入</button>
-        </form>
-    </div>
-
-    <div id="quiz-entry-area" class="hidden" style="margin-top:0;">
-        <h2 class="text-center">測驗首頁 - 題庫選擇中心</h2>
-        <div class="points-home-points-shortcut" id="points-home-points-shortcut" aria-label="積分銀行快捷入口">
-            <div><span>剩餘積分</span><strong id="points-home-total-balance">0</strong></div>
-            <button type="button" class="points-home-add" onclick="goToPointsBank()" aria-label="前往積分銀行">＋</button>
-        </div>
-        <div style="margin-top:20px;">
-            <h3>選擇或輸入測驗題庫</h3>
-            <input type="text" id="quiz-code" class="code-input" list="quiz-code-options" placeholder="請輸入或選擇測驗代碼 (例如: test01)">
-            <div id="password-area" class="hidden">
-                <input type="password" id="quiz-pass" class="code-input" placeholder="請輸入題庫驗證密碼">
-            </div>
-
-            <p style="font-size:0.9em; color:#64748b; margin-bottom:5px;">管理員已公開的題庫列表：</p>
-            <p style="font-size:0.82em; color:#64748b; margin:4px 0;">「檢視題庫」依題庫原有選項數提供選擇作答（例如 A、B、C、D）；答錯會稍後重答，只有答對後才能標記「已記住」。一般使用者每日可檢視一個公開題庫，管理員不受限制。</p>
-            <div class="public-quizzes-box" id="public-quizzes-list">
-                <div style="text-align:center; color:#94a3b8; padding:10px;">目前尚無公開題庫</div>
-            </div>
-
-            <button id="start-btn" class="main-btn" onclick="checkAndStart()" style="background:var(--accent); color:#ffffff;" disabled>開始測驗</button>
-            <div class="quick-nav" aria-label="常用功能">
-                <button type="button" onclick="switchView('account')">帳號中心</button>
-                <button type="button" onclick="switchView('mail')">站內郵件</button>
-                <button type="button" onclick="switchView('chat')">問題回報</button>
-                <button type="button" id="quick-admin-btn" onclick="switchView('admin')" style="display:none;">管理面板</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="quiz-ui" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid #f1f5f9;">
-            <span id="quiz-header" style="font-weight:bold; color:var(--primary); font-size:1.1em;">載入中...</span>
-            <div id="timer-box">剩餘時間 <span id="time-left">00:00</span></div>
-        </div>
-
-        <div id="quiz-container"></div>
-
-        <div class="nav-flex">
-            <button class="nav-btn" onclick="navigateQuestion(-1)">上一題</button>
-            <button class="nav-btn" onclick="navigateQuestion(1)">下一題</button>
-        </div>
-
-        <button class="main-btn" style="background:var(--primary); margin-top: 25px;" onclick="confirmSubmit()">提交作答</button>
-    </div>
-
-    <div id="review-screen" class="hidden quiz-review-screen">
-        <div class="quiz-review-header">
-            <div>
-                <div class="review-eyebrow">主動回想 · 間隔複習</div>
-                <h2 id="review-title">題庫複習</h2>
-                <p>請依題目原有選項作答；答錯的題目會稍後重出。每題答對並選擇「已記住」後才會完成；全題完成會自動返回。也可隨時兩步驟確認主動退出。</p>
-            </div>
-            <button type="button" class="review-exit-btn" onclick="requestExitQuizReview()">主動退出（兩步確認）</button>
-        </div>
-        <div class="review-progress-panel">
-            <div class="review-progress-copy"><span id="review-progress-text">準備複習…</span><span id="review-queue-text"></span></div>
-            <div class="review-progress-track"><div id="review-progress-bar" class="review-progress-bar"></div></div>
-        </div>
-        <article id="review-flashcard" class="review-flashcard">
-            <div id="review-card-counter" class="review-card-counter"></div>
-            <div id="review-card-passage"></div>
-            <div id="review-card-image"></div>
-            <div id="review-card-question" class="review-card-question"></div>
-            <div id="review-card-svg"></div>
-            <div id="review-card-options" class="review-choice-grid"></div>
-            <div id="review-card-answer" class="review-card-answer hidden"></div>
-            <button type="button" id="review-confirm-btn" class="review-reveal-btn hidden" onclick="submitQuizReviewChoices()">確認選擇</button>
-            <button type="button" id="review-next-btn" class="review-reveal-btn hidden" onclick="continueQuizReviewAfterMiss()">下一題（本題稍後再答）</button>
-            <div id="review-rating-buttons" class="review-rating-buttons hidden">
-                <p>答對後，熟悉程度如何？</p>
-                <button type="button" class="review-rating-again" onclick="rateQuizReviewCard('again')">還不熟 · 稍後重複</button>
-                <button type="button" class="review-rating-hard" onclick="rateQuizReviewCard('hard')">有點印象 · 延後重複</button>
-                <button type="button" class="review-rating-good" onclick="rateQuizReviewCard('good')">已記住 · 移出本輪</button>
-            </div>
-        </article>
-        <div id="review-finished" class="review-finished hidden">
-            <div class="review-finished-mark">本輪完成</div>
-            <h3>做得很好，已完成這次主動回想。</h3>
-            <p id="review-finished-summary"></p>
-            <button type="button" class="review-exit-btn" onclick="requestExitQuizReview()">主動退出（兩步確認）</button>
-        </div>
-    </div>
-
-    <div id="result-screen" class="hidden">
-        <div class="result-container-dark" id="report-card">
-            <h2 style="text-align: center; color: #ffffff; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px;">線上評量結果報告</h2>
-
-            <table class="report-table">
-                <tr>
-                    <td class="tb-label">科目名稱</td>
-                    <td class="tb-val" id="res-subject">--</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">測驗次數</td>
-                    <td class="tb-val">第 <span id="res-test-count" class="res-blue">1</span> 次測驗</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">測驗得分</td>
-                    <td class="tb-val"><span id="res-score" style="font-size:1.2em; font-weight:bold;">0</span> 分</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">答對 / 答錯題數</td>
-                    <td class="tb-val">
-                        對：<span id="res-correct" class="res-blue">0</span> 題 /
-                        錯：<span id="res-orange" class="res-orange">0</span> 題
-                    </td>
-                </tr>
-                <tr>
-                    <td class="tb-label">未作答題數</td>
-                    <td class="tb-val" id="res-unanswered">0 題</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">測驗結果判定</td>
-                    <td class="tb-val" id="res-pass-label">--</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">測試者姓名</td>
-                    <td class="tb-val" id="res-username">--</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">測試時間 (GTM+8)</td>
-                    <td class="tb-val">
-                        開始：<span id="res-start-time">--</span> | 結束：<span id="res-end-time">--</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="tb-label">檢測到作弊行為</td>
-                    <td class="tb-val" id="res-cheated">否</td>
-                </tr>
-                <tr id="empty-paper-row" class="hidden">
-                    <td class="tb-label">異常警告</td>
-                    <td class="tb-val" style="color:#ef4444; font-weight:bold;">檢測到惡意繳交空白試卷</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">作答總耗時</td>
-                    <td class="tb-val" id="res-duration">--</td>
-                </tr>
-                <tr>
-                    <td class="tb-label">作答者 IP / 載具</td>
-                    <td class="tb-val">
-                        <span id="res-ip" class="res-blue">--</span> (<span id="res-platform">--</span>)
-                    </td>
-                </tr>
-                <tr>
-                    <td class="tb-label">平均答題速度</td>
-                    <td class="tb-val">每題約 <span id="res-avg-speed">0</span> 秒</td>
-                </tr>
-                <tr id="addon-code-row" class="hidden">
-                    <td class="tb-label">附加憑證代碼</td>
-                    <td class="tb-val" id="res-addon-code" style="color:#a855f7; font-weight:bold;">--</td>
-                </tr>
-            </table>
-
-            <div id="pdf-wrong-list" class="hidden"></div>
-
-            <div id="stamp-page-section" class="pdf-page-break hidden">
-                <div class="stamp-page-header">成績證明章</div>
-                <div id="stamps-area" class="stamp-container-wrapper"></div>
-            </div>
-
-            <div style="text-align: center; margin-top: 20px; color: #64748b; font-size: 0.85em;">
-                &copy;2026 著作權所有 仿冒必究
-            </div>
-        </div>
-
-        <div class="action-btn-group">
-            <button class="main-btn btn-success" onclick="openPdfModal()">下載結果 PDF</button>
-            <button id="retry-failed-btn" class="main-btn hidden" style="background:var(--accent);" onclick="startWrongQuestionsQuiz()">僅重測錯題</button>
-            <button class="main-btn btn-secondary" onclick="switchView('login')">返回首頁</button>
-        </div>
-
-        <div id="review-area" style="margin-top:30px; border-top:2px solid #e2e8f0; padding-top:20px;"></div>
-    </div>
-
-    <div id="account-screen" class="hidden sub-view" style="color:#333;">
-        <h3>帳號管理中心</h3>
-        <p style="color:#64748b; font-size:0.95em;">在此管理您的考生身分、測驗歷史紀錄與安全偏好設定。</p>
-        <div style="background:#f8fafc; padding:20px; border-radius:6px; border:1px solid #e2e8f0; margin-top:15px;">
-            <p><strong>當前登入信箱：</strong> <span id="acc-email-display">尚未登入</span></p>
-            <p><strong>當前登入姓名：</strong> <span id="acc-name-display">尚未設定</span></p>
-            <div style="margin: 15px 0;">
-                <label style="display:block; font-weight:bold; margin-bottom:5px;">修改考生姓名：</label>
-                <div style="display:flex; gap:10px;">
-                    <input type="text" id="acc-name-input" class="code-input" style="margin-bottom:0; flex:1;" placeholder="請輸入新姓名">
-                    <button id="update-name-btn" class="main-btn btn-accent" style="width:auto; margin-top:0;" onclick="updateUserName()">儲存姓名</button>
-                </div>
-                <small id="name-lock-hint" style="color:#c0392b; display:none; margin-top:5px;">您的姓名已被管理員強制修改並鎖定，無法自行變更。</small>
-            </div>
-            <p><strong>系統識別碼 (UUID)：</strong> <span id="acc-uuid" style="font-family:monospace; color:#2980b9;">ST-2026-X99</span></p>
-            <p><strong>歷史測驗總次數：</strong> <span id="acc-total-tests">0</span> 次</p>
-            <section class="points-wallet-card" id="points-wallet-card" aria-labelledby="points-wallet-title">
-                <div class="points-wallet-heading"><div><span class="points-kicker">ARN POINTS BANK</span><h4 id="points-wallet-title">積分銀行</h4></div><button type="button" class="btn-sm btn-accent" onclick="refreshPointsWallet()">更新餘額</button></div>
-                <div class="points-balance-grid">
-                    <div><span>永久積分</span><strong id="points-permanent-balance">0</strong></div>
-                    <div><span>限時積分</span><strong id="points-timed-balance">0</strong></div>
-                    <div><span>未清償貸款</span><strong id="points-loan-balance">0</strong></div>
-                </div>
-                <p id="points-wallet-status" class="points-wallet-status" aria-live="polite">積分銀行資料同步中…</p>
-                <div id="points-timed-lots" class="points-timed-lots"></div>
-                <div class="points-bank-actions">
-                    <div class="points-bank-action"><h5>轉帳給用戶</h5>
-                        <label for="points-transfer-recipient">收款人帳號／信箱</label><input id="points-transfer-recipient" class="code-input" type="text" placeholder="輸入對方登入帳號">
-                        <label for="points-transfer-amount">轉帳點數</label><input id="points-transfer-amount" class="code-input" type="number" min="0.01" step="0.01" placeholder="點數數量">
-                        <button type="button" class="main-btn btn-accent" onclick="transferPoints()">確認轉帳</button>
-                    </div>
-                    <div class="points-bank-action"><h5>積分銀行急難借款</h5>
-                        <p id="points-loan-limit-display">個人借款上限載入中…</p>
-                        <label for="points-loan-amount">申請本金</label><input id="points-loan-amount" class="code-input" type="number" min="0.01" step="0.01" placeholder="輸入欲借點數">
-                        <button type="button" class="main-btn btn-secondary" onclick="requestDirectPointsLoan()">申請借款</button>
-                        <p class="points-loan-disclaimer">此機制僅供題庫使用的急難救助，不是高利貸：每筆 30 天到期，固定加還本金 5%，不複利。限時積分收到時優先還款，到期先扣限時、再扣永久積分；不足部分列為欠款並鎖定新借款。</p>
-                    </div>
-                </div>
-                <div id="points-user-loans" class="points-user-loans"></div>
-            </section>
-            <div class="profile-control-card">
-                <h4>個人識別與頭像</h4>
-                <p><strong>個別系統辨識碼：</strong> <code id="acc-system-uid">建立中...</code></p>
-                <p class="muted-note">此辨識碼由系統建立，每個帳號只有一個；一般使用者無法修改。</p>
-                <div id="avatar-picker" class="avatar-picker" aria-label="選擇頭像"></div>
-                <div class="title-profile-box">
-                    <h4>稱號配戴</h4>
-                    <div id="account-title-list" class="title-badge-row"></div>
-                    <select id="acc-title-select" class="code-input" style="margin-top:10px;"></select>
-                    <button class="main-btn btn-accent" style="width:auto;margin-top:0;" onclick="saveEquippedTitle()">配戴選取稱號</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="message-board-screen" class="hidden sub-view" style="color:#333;">
-        <div class="board-hero">
-            <h3>公開留言板</h3>
-            <p>留言、回覆與顯示資料均受系統管理規範管理；系統只顯示國家，不公開縣市與完整 IP。</p>
-        </div>
-        <div id="board-compose-card" class="board-compose-card">
-            <textarea id="board-message-input" class="chat-textarea" maxlength="1000" placeholder="寫下公開留言..."></textarea>
-            <div class="board-compose-footer"><span id="board-char-count">0 / 1000</span><button class="main-btn btn-accent" style="width:auto;margin-top:0;" onclick="submitBoardMessage()">發表留言</button></div>
-        </div>
-        <div id="message-board-list" class="board-list"></div>
-    </div>
-
-    <div id="external-links-screen" class="hidden sub-view" style="color:#333;">
-        <div class="board-hero"><h3>前往其他網域</h3><p>管理員發布的服務入口與說明會顯示於此；尚未發布時保持空白。</p></div>
-        <div id="external-links-list" class="external-links-list"></div>
-    </div>
-
-    <div id="contest-screen" class="hidden sub-view" style="color:#333;">
-        <div class="board-hero"><h3>競賽／考試中心</h3><p>輸入管理員提供的考場編碼與密碼進入指定考場；完成後可查詢已公布的排名與成績。</p></div>
-        <div class="contest-entry-card">
-            <h4>進入考場</h4>
-            <input id="contest-code-input" class="code-input" placeholder="考場編碼">
-            <input id="contest-password-input" type="password" class="code-input" placeholder="考場密碼">
-            <button class="main-btn btn-accent" onclick="enterContest()">驗證並進入考場</button>
-        </div>
-        <div class="contest-history-card"><h4>歷屆競賽／考試</h4><div id="contest-public-list" class="contest-list"></div></div>
-    </div>
-
-    <div id="mail-screen" class="hidden sub-view" style="color:#333;">
-        <div class="board-hero"><h3>站內郵件</h3><p>使用站內 UID 寄送郵件；實際帳號格式為 UID@rms.com。</p></div>
-        <div class="mail-layout">
-            <section class="mail-compose-card"><h4>撰寫郵件</h4><input id="mail-to" class="code-input" placeholder="收件人 UID（例如 user01）"><input id="mail-subject" class="code-input" placeholder="主旨"><textarea id="mail-body" class="chat-textarea" placeholder="郵件內容"></textarea><button class="main-btn btn-accent" onclick="sendRmsMail()">寄出郵件</button></section>
-            <section class="mail-inbox-card"><div class="mail-section-head"><h4>收件匣</h4><span id="mail-inbox-count" class="muted-note"></span></div><div id="mail-inbox-list" class="mail-list"></div></section>
-        </div>
-    </div>
-
-    <div id="chat-screen" class="hidden sub-view" style="color:#333;">
-        <!-- 普通用戶問題反饋介面 -->
-        <div id="normal-feedback-view" class="hidden">
-            <h3>問題反饋系統</h3>
-            <p style="color:#64748b; font-size:0.95em;">若您在使用測驗系統時遇到任何技術問題或建議，歡迎透過下方回報（一天最多提交 3 次）。</p>
-
-            <div class="feedback-system-container">
-                <h4 style="margin-top:0; color:#38bdf8;">提交新問題</h4>
-                <textarea id="feedback-input" class="chat-textarea" placeholder="請詳細描述您遇到的問題..."></textarea>
-                <button class="main-btn btn-success" style="margin-top:0;" onclick="submitNormalFeedback()">提交問題</button>
-
-                <h4 style="margin-top:20px; color:#38bdf8; border-top:1px solid #334155; padding-top:15px;">我的回報紀錄與管理員回覆</h4>
-                <div class="feedback-list-box" id="normal-feedback-list">
-                    <div style="text-align:center; color:#94a3b8; padding:15px;">目前尚無反饋紀錄</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 被停用用戶申訴申請介面 -->
-        <div id="banned-appeal-view" class="hidden">
-            <h3 style="color:#ef4444;">帳戶遭停用 - 帳號恢復及申訴申請系統</h3>
-
-            <!-- 停用原因顯示區塊 -->
-            <div id="banned-reason-box" style="background:#450a0a; border:1px solid #ef4444; padding:15px; border-radius:6px; margin-bottom:15px; color:#fca5a5;">
-                <h4 style="margin-top:0; color:#ef4444;">🚨 您的帳戶目前已被停用</h4>
-                <p><strong>管理員停用原因：</strong> <span id="display-ban-reason" style="color:#fff;">無</span></p>
-            </div>
-
-            <p style="color:#cbd5e1; font-size:0.95em;">您的帳戶目前處於停用狀態。系統僅開放此申訴功能（一天最多提交 2 次），請填寫恢復帳號原因：</p>
-
-            <div class="feedback-system-container" style="border-color:#c0392b;">
-                <h4 style="margin-top:0; color:#ef4444;">提交申訴申請</h4>
-                <textarea id="appeal-input" class="chat-textarea" placeholder="請填寫希望恢復帳號的理由或說明..."></textarea>
-                <button class="main-btn btn-danger" style="margin-top:0;" onclick="submitBannedAppeal()">提交申訴申請</button>
-
-                <h4 style="margin-top:20px; color:#ef4444; border-top:1px solid #334155; padding-top:15px;">我的申訴歷史與管理員審核回覆</h4>
-                <div class="feedback-list-box" id="banned-appeal-list">
-                    <div style="text-align:center; color:#94a3b8; padding:15px;">目前尚無申訴紀錄</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 管理員專用問題反饋與申訴檢視介面 (從選單聊天大廳進入) -->
-        <div id="admin-chat-view" class="hidden">
-            <h3>問題反饋與申訴審核中心 (管理員檢視)</h3>
-            <p style="color:#64748b; font-size:0.95em;">在此檢視所有普通用戶的回報與被停用用戶的申訴，進行留言回覆、刪除、是否處理標記，以及審核是否恢復帳戶。</p>
-
-            <div class="feedback-system-container">
-                <div class="feedback-list-box" id="admin-chat-feedback-list" style="max-height: 450px;">
-                    <div style="text-align:center; color:#94a3b8; padding:15px;">目前尚無任何反饋或申訴</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="admin-screen" class="hidden sub-view" style="color:#333;">
-        <h3>系統管理面板 (Admin Console)</h3>
-        <p style="color:#64748b; font-size:0.95em;">系統參數監控、用戶帳戶管理、題庫公開設定與問題反饋審核。</p>
-<section id="admin-points-management" class="admin-panel-group admin-operation-group points-admin-panel">
-<h4 class="admin-section-title" id="admin-section-points">積分銀行管理中心</h4>
-<p class="muted-note">管理員可查看銀行餘額、直接增減銀行點數、發放或扣除用戶積分、從銀行調度點數及設定借款上限。直接調整只影響銀行帳戶，並會留下管理流水。</p>
-<div class="points-admin-treasury-summary">
-    <div class="points-admin-treasury-heading">
-        <div class="points-admin-treasury-title"><span class="points-kicker">ARN POINTS BANK</span><h5>銀行帳戶總覽</h5><span id="points-admin-treasury-account">尚未綁定銀行帳戶</span><p class="points-admin-claim-status" id="points-admin-treasury-status">等待銀行資料同步…</p></div>
-        <div class="points-admin-treasury-actions"><button type="button" id="points-admin-treasury-refresh" class="btn-sm btn-secondary" onclick="refreshPointsAdminTreasury()">更新餘額</button><button type="button" id="admin-claim-points-treasury" class="btn-sm btn-accent" onclick="claimPointsBankAdmin()">認領銀行管理員</button></div>
-    </div>
-    <div class="points-treasury-balance-grid">
-        <div><span>銀行總餘額</span><strong id="points-admin-treasury-total">—</strong></div>
-        <div><span>永久積分</span><strong id="points-admin-treasury-permanent">—</strong></div>
-        <div><span>限時積分</span><strong id="points-admin-treasury-timed">—</strong></div>
-    </div>
-    <p class="points-admin-treasury-note">此處顯示綁定銀行帳戶的實際點數。銀行餘額包含題庫兌換、貸款還款收入與管理員直接調整；撥付會從此餘額扣除，限時積分保留原到期日。</p>
-</div>
-<div class="points-admin-grid">
-    <section class="points-admin-card points-admin-card--featured">
-        <div class="points-admin-card-heading"><div><span class="points-kicker">銀行資金流向</span><h5>從銀行帳戶撥付</h5><p>將現有銀行點數調度給一位用戶；本次撥付與到期批次會寫入交易紀錄。</p></div><span class="points-admin-ledger-badge">會記錄流水</span></div>
-        <div class="points-admin-form-grid points-admin-treasury-form">
-            <div><label for="admin-points-treasury-target">撥付對象</label><select id="admin-points-treasury-target" class="code-input"></select></div>
-            <div><label for="admin-points-treasury-type">扣款方式</label><select id="admin-points-treasury-type" class="code-input"><option value="priority">先限時後永久</option><option value="timed">只用限時積分</option><option value="permanent">只用永久積分</option></select></div>
-            <div><label for="admin-points-treasury-amount">撥付數量</label><input id="admin-points-treasury-amount" class="code-input" type="number" min="0.01" step="0.01" placeholder="輸入點數"></div>
-            <div><label for="admin-points-treasury-reason">調度理由（必填）</label><input id="admin-points-treasury-reason" class="code-input" type="text" maxlength="160" placeholder="說明這筆銀行點數的用途"></div>
-        </div>
-        <button type="button" id="admin-points-treasury-submit" class="main-btn btn-accent points-admin-primary-action" onclick="adminDisburseTreasuryPoints()">確認銀行撥付</button>
-    </section>
-    <section class="points-admin-card points-admin-card--treasury-adjustment"><div class="points-admin-card-heading"><div><span class="points-kicker">管理員帳務調整</span><h5>直接增減銀行餘額</h5><p>憑空新增或減少銀行點數，不影響任何用戶錢包；每次調整都會記入交易流水。</p></div><span class="points-admin-ledger-badge">完整留痕</span></div>
-        <div class="points-admin-form-grid points-admin-treasury-adjust-form">
-            <div><label for="admin-points-treasury-adjust-direction">操作</label><select id="admin-points-treasury-adjust-direction" class="code-input" onchange="toggleAdminTreasuryAdjustmentExpiry()"><option value="increase">增加（新增點數）</option><option value="decrease">減少（移除點數）</option></select></div>
-            <div><label for="admin-points-treasury-adjust-type">積分種類</label><select id="admin-points-treasury-adjust-type" class="code-input" onchange="toggleAdminTreasuryAdjustmentExpiry()"><option value="permanent">永久積分</option><option value="timed">限時積分</option></select></div>
-            <div><label for="admin-points-treasury-adjust-amount">數量</label><input id="admin-points-treasury-adjust-amount" class="code-input" type="number" min="0.01" step="0.01" placeholder="輸入點數"></div>
-            <div><label for="admin-points-treasury-adjust-expiry">新增限時積分到期時間</label><input id="admin-points-treasury-adjust-expiry" class="code-input" type="datetime-local" disabled></div>
-            <div class="points-admin-treasury-adjust-reason"><label for="admin-points-treasury-adjust-reason">調整理由（必填）</label><input id="admin-points-treasury-adjust-reason" class="code-input" type="text" maxlength="160" placeholder="說明直接增減銀行點數的原因"></div>
-        </div>
-        <button type="button" id="admin-points-treasury-adjust-submit" class="main-btn btn-secondary points-admin-primary-action" onclick="adminAdjustTreasuryPoints()">確認調整銀行餘額</button>
-    </section>
-    <section class="points-admin-card"><h5>新增發放</h5><p class="points-admin-card-desc">直接新增用戶點數，不會從銀行餘額扣除。限時積分須設定到期時間。</p>
-        <label for="admin-points-grant-target">發放對象</label><select id="admin-points-grant-target" class="code-input"></select>
-        <label for="admin-points-grant-type">積分類型</label><select id="admin-points-grant-type" class="code-input" onchange="toggleAdminPointsExpiry()"><option value="permanent">永久積分</option><option value="timed">限時積分</option></select>
-        <label for="admin-points-grant-amount">發放數量</label><input id="admin-points-grant-amount" class="code-input" type="number" min="0.01" step="0.01" placeholder="點數">
-        <label for="admin-points-grant-expiry">限時積分到期時間</label><input id="admin-points-grant-expiry" class="code-input" type="datetime-local" disabled>
-        <label for="admin-points-grant-reason">發放理由</label><input id="admin-points-grant-reason" class="code-input" type="text" maxlength="160" placeholder="例如：活動獎勵">
-        <button type="button" class="main-btn btn-accent" onclick="adminGrantPoints()">確認發放</button>
-    </section>
-    <section class="points-admin-card"><h5>扣除用戶積分</h5><p class="points-admin-card-desc">從指定用戶錢包扣除，不會調整銀行帳戶餘額。</p>
-        <label for="admin-points-deduct-target">扣除對象</label><select id="admin-points-deduct-target" class="code-input"></select>
-        <label for="admin-points-deduct-type">扣除類型</label><select id="admin-points-deduct-type" class="code-input"><option value="priority">先扣限時，再扣永久</option><option value="timed">只扣限時積分</option><option value="permanent">只扣永久積分</option></select>
-        <label for="admin-points-deduct-amount">扣除數量</label><input id="admin-points-deduct-amount" class="code-input" type="number" min="0.01" step="0.01" placeholder="點數">
-        <label for="admin-points-deduct-reason">扣除理由</label><input id="admin-points-deduct-reason" class="code-input" type="text" maxlength="160" placeholder="必填理由">
-        <button type="button" class="main-btn btn-danger" onclick="adminDeductPoints()">確認扣除</button>
-    </section>
-    <section class="points-admin-card"><h5>個人借款上限</h5><p class="points-admin-card-desc">設定單一用戶可借的本金上限；設為 0 會停用其借款額度。</p>
-        <label for="admin-points-loan-target">用戶</label><select id="admin-points-loan-target" class="code-input"></select>
-        <label for="admin-points-loan-limit">可借本金上限（0 代表停用）</label><input id="admin-points-loan-limit" class="code-input" type="number" min="0" step="0.01" placeholder="點數上限">
-        <label for="admin-points-loan-reason">設定理由</label><input id="admin-points-loan-reason" class="code-input" type="text" maxlength="160" placeholder="選填">
-        <button type="button" class="main-btn btn-secondary" onclick="adminSetPointsLoanLimit()">儲存借款上限</button>
-    </section>
-</div>
-<div class="points-ledger-header"><h5>積分銀行交易紀錄</h5><button type="button" class="btn-sm btn-accent" onclick="renderPointsAdminLedger()">重新整理</button></div>
-<div id="admin-points-ledger" class="points-ledger-list"></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
-        <div class="admin-panel-group admin-info-group">
-            <div class="admin-group-kicker">資訊項</div>
-            <p class="admin-group-description">查看系統總覽與即時數據；此區只提供資訊，不會直接修改資料。</p>
-        <div class="admin-stat-grid" id="admin-stat-grid">
-            <div class="admin-stat-card"><strong>註冊帳號</strong><span id="admin-stat-users">0</span></div>
-            <div class="admin-stat-card"><strong>啟用帳號</strong><span id="admin-stat-active-users">0</span></div>
-            <div class="admin-stat-card"><strong>公開題庫</strong><span id="admin-stat-public-quizzes">0</span></div>
-            <div class="admin-stat-card"><strong>測驗紀錄</strong><span id="admin-stat-tests">0</span></div>
-            <div class="admin-stat-card"><strong>題庫兌換次數</strong><span id="admin-stat-attempts">0</span></div>
-        </div>
-        </div>
 
-        <div class="admin-panel-group admin-operation-group" style="background:#f8fafc; padding:20px; border-radius:6px; border:1px solid #e2e8f0; margin-top:15px;">
-            <div class="admin-group-kicker">操作項</div>
-            <p class="admin-group-description">建立設定、管理帳號、審核內容與輸出資料的操作區。</p>
-            <label class="admin-search-label" for="admin-feature-search">快速尋找管理功能</label>
-            <input id="admin-feature-search" class="code-input admin-feature-search" type="search" placeholder="輸入例如：帳號、題庫、PDF、郵件…" autocomplete="off">
-            <div class="admin-launcher-grid" id="admin-launcher-grid" aria-label="管理功能按鈕總覽">
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-tutorial')">操作流程教學<small>指定帳號重設教學階段</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-users')">帳號停用與啟用<small>管理帳號狀態與原因</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-history')">歷史成績查詢<small>查看指定考生紀錄</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-rename')">強制改名與鎖定<small>修改名稱並鎖定帳號</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-logout')">設備登出許可碼<small>設定普通用戶登出碼</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-global-api')">全域 AI API<small>設定共用 AI 服務</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-verify')">重複註冊驗證碼<small>更新註冊驗證設定</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-quizzes')">題庫公開管理<small>公開題庫與答題限制</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-limits')">兌換次數覆寫<small>設定個別帳號限制</small></button>
-                <button class="admin-launcher-btn" onclick="document.getElementById('admin-points-management').scrollIntoView({behavior:'smooth',block:'start'})">積分銀行管理<small>查看餘額、增減、銀行撥付、發放扣點與查流水</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-board')">留言板與敏感詞<small>設定留言與審核內容</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-profiles')">帳號資料管理<small>編輯帳號與遺忘帳號</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-links')">外部分享連結<small>管理服務入口連結</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-gate')">時效性禁用閘門<small>設定測驗進入時段</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-titles')">稱號管理<small>建立、授予或撤銷稱號</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-reset')">資料重置<small>清除紀錄或統計資料</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-contests')">競賽／考試管理<small>建立考場與管理排名</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-mail')">站內郵件監督<small>查看站內郵件狀態</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-export')">文件輸出中心<small>下載 JSON、CSV、TXT 或 PDF</small></button>
-                <button class="admin-launcher-btn" onclick="openAdminFeature('admin-section-mbti')">用戶特性<small>查看與調整 MBTI 資料</small></button>
-            </div>
-            <select id="admin-section-select" class="hidden" aria-hidden="true"></select>
-            <div id="admin-modal-admin-section-tutorial" class="admin-feature-modal hidden" data-admin-modal="admin-section-tutorial">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-tutorial')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-tutorial">操作流程教學管理</h4>
-            <p class="muted-note">首次登入者必須完成完整教學。管理員可讓指定帳號從某個階段重新開始，並保留既有功能與資料。</p>
-            <div class="admin-tool-grid tutorial-admin-grid">
-                <label>指定帳號<select id="admin-tutorial-user-select" class="code-input"></select></label>
-                <label>重來階段<select id="admin-tutorial-stage-select" class="code-input"></select></label>
-            </div>
-            <button class="main-btn btn-secondary admin-wide-btn" onclick="resetUserTutorialAdmin()">指定帳號重新開始教學</button>
-            <div id="admin-tutorial-status" class="admin-mini-list"></div>
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
-            </div>
-<div id="admin-modal-admin-section-users" class="admin-feature-modal hidden" data-admin-modal="admin-section-users">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-users')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-users">1. 用戶帳戶停用與啟用管理</h4>
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <select id="admin-user-select" class="code-input" style="margin-bottom:0; flex:1;" onchange="onAdminUserSelectChange()">
-                    <option value="">載入中用戶...</option>
-                </select>
-                <input type="text" id="admin-ban-reason" class="code-input" placeholder="填寫停用原因..." style="margin-bottom:0; flex:2;">
-                <button id="admin-ban-action-btn" class="main-btn btn-danger" style="width:auto; margin-top:0;" onclick="adminToggleUserStatus()">停用帳戶</button>
-            </div>
+<section class="sec tight" id="focusSec" hidden>
+  <div class="wrap">
+    <div class="sec-h rv"><div class="k">焦點</div><h2>現在的 RMS。</h2></div>
+    <div class="car rv zoom" id="car" aria-roledescription="輪播" aria-label="焦點消息"></div>
+  </div>
+</section>
 
-            </div>
-<div id="admin-modal-admin-section-history" class="admin-feature-modal hidden" data-admin-modal="admin-section-history">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-history')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-history">2. 考生歷史成績查詢</h4>
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <select id="admin-history-user-select" class="code-input" style="margin-bottom:0; flex:1;">
-                    <option value="">選擇要查詢的考生...</option>
-                </select>
-                <button class="main-btn btn-accent" style="width:auto; margin-top:0;" onclick="adminViewUserHistory()">查詢成績紀錄</button>
-            </div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div class="k">PRODUCTS</div><h2>從晶片，<br>一路到太空。</h2><p>同一套運算核心，驅動 RMS 的每一項產品。</p></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
 
-            </div>
-<div id="admin-modal-admin-section-rename" class="admin-feature-modal hidden" data-admin-modal="admin-section-rename">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-rename')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-rename">3. 管理員強制改名與鎖定</h4>
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <select id="admin-rename-user-select" class="code-input" style="margin-bottom:0; flex:1;">
-                    <option value="">選擇用戶...</option>
-                </select>
-                <input type="text" id="admin-new-name-input" class="code-input" placeholder="新名字..." style="margin-bottom:0; flex:1;">
-                <button class="main-btn btn-accent" style="width:auto; margin-top:0;" onclick="adminForceRenameUser()">強制改名並鎖定</button>
-            </div>
+<section class="story" id="story" aria-label="RMS 的故事">
+  <div class="stage">
+    <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="bits" id="storyBits" aria-hidden="true">0</div>
+    <div class="cap" id="storyCap"><h3>一切，從 0 開始。</h3><p>RMS 從高職校園起步，從最基礎的邏輯與電路學起。</p></div>
+  </div>
+</section>
 
-            </div>
-<div id="admin-modal-admin-section-logout" class="admin-feature-modal hidden" data-admin-modal="admin-section-logout">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-logout')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-logout">4. 設備登出許可碼設定</h4>
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <input type="text" id="admin-logout-code-input" class="code-input" style="margin-bottom:0; flex:1;" placeholder="輸入設備登出許可碼">
-                <button class="main-btn btn-accent" style="width:auto; margin-top:0;" onclick="adminUpdateLogoutCode()">更新登出許可碼</button>
-            </div>
-            <p style="font-size:.82em;color:#64748b;margin-top:-4px;">普通用戶登出時需輸入此許可碼；設定會記錄於 Firebase。</p>
-
-            </div>
-<div id="admin-modal-admin-section-global-api" class="admin-feature-modal hidden" data-admin-modal="admin-section-global-api">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-global-api')">關閉此功能</button>
-<h4 style="margin-top:20px; color:#64748b;" id="admin-section-global-api">4.5 全域 AI API 設定</h4>
-            <p style="font-size:.82em;color:#64748b;margin-top:-4px;">可由管理員設定共用 API；設定直接儲存於 Firebase。使用時優先採用使用者本地 API，未設定本地 API 時才使用此全域 API。</p>
-            <div style="display:grid; gap:8px; margin-bottom:10px;">
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <select id="global-api-provider" class="code-input" style="margin:0; flex:1; min-width:150px;" onchange="updateApiProviderFields('global')">
-                        <option value="gemini">Gemini</option>
-                        <option value="openai">OpenAI 相容 API</option>
-                        <option value="custom">自訂 OpenAI 相容服務</option>
-                    </select>
-                    <input type="password" id="global-api-key" class="code-input" style="margin:0; flex:2; min-width:220px;" placeholder="輸入全域 API Key（將儲存於 Firebase）" autocomplete="off">
-                </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <input type="text" id="global-api-model" class="code-input" style="margin:0; flex:1;" placeholder="模型，例如 gemini-flash-latest">
-                    <input type="url" id="global-api-endpoint" class="code-input" style="margin:0; flex:2;" placeholder="自訂端點（OpenAI 相容 API 使用）">
-                    <label style="display:flex; align-items:center; gap:6px; color:#334155;"><input type="checkbox" id="global-api-enabled"> 啟用全域 API</label>
-                </div>
-                <button class="main-btn btn-accent" style="width:auto; margin-top:0;" onclick="saveGlobalApiConfig()">儲存全域 API 設定</button>
-            </div>
-
-            </div>
-<div id="admin-modal-admin-section-verify" class="admin-feature-modal hidden" data-admin-modal="admin-section-verify">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-verify')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-verify">5. 重複註冊驗證碼設定</h4>
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <input type="text" id="admin-verify-code-input" class="code-input" style="margin-bottom:0; flex:1;" placeholder="輸入新的驗證碼">
-                <button class="main-btn btn-accent" style="width:auto; margin-top:0;" onclick="adminUpdateVerifyCode()">更新驗證碼</button>
-            </div>
-
-            </div>
-<div id="admin-modal-admin-section-quizzes" class="admin-feature-modal hidden" data-admin-modal="admin-section-quizzes">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-quizzes')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-quizzes">6. 題庫公開快捷管理 (手動輸入代碼即時檢驗)</h4>
-            <p style="font-size:0.88em; color:#64748b;">輸入題庫代碼以檢查狀態，確認無誤後勾選以公開於首頁列表（公開後將自動顯示 JS 裡的 `name`）：</p>
-
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <input type="text" id="adminQuizCodeInput" class="code-input" list="quiz-code-options" placeholder="請輸入或選擇題庫代碼" style="margin-bottom:0; flex:1;">
-                <button class="main-btn btn-accent" id="adminCheckBtn" style="width:auto; margin-top:0;" onclick="checkAdminQuizStatus()">檢查狀態</button>
-            </div>
-
-            <div id="adminQuizStatusContainer" style="padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; display: none;">
-                <div><strong>題庫代碼：</strong><span id="adminDisplayCode" style="color:var(--accent);"></span></div>
-                <div style="margin: 6px 0;"><strong>狀態：</strong><span id="adminStatusText">檢查中...</span></div>
-                <div id="adminQuizDetails" style="font-size: 13px; color: #555; margin-bottom: 10px;"></div>
-                <label style="cursor: pointer; font-weight: bold; color: var(--primary);">
-                    <input type="checkbox" id="adminPublicCheckbox" onchange="toggleAdminQuizPublic(this)"> 公開於首頁列表
-                </label>
-                <div id="adminQuizLimitPanel" style="margin-top:15px; padding-top:12px; border-top:1px solid #e2e8f0;">
-                    <strong>公開題庫兌換限制與價格</strong>
-                    <div style="font-size:12px;color:#64748b;margin:5px 0 8px;">預設每日 10 次、每次 10 點；「檢視題庫」價格為測驗的兩倍。每日額度超限價格逐次乘 10；永久總次數達上限不可跳過。</div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                        <select id="adminQuizLimitMode" class="code-input" style="margin:0;flex:1;min-width:150px;">
-                            <option value="time">1. 時間限定（每日重置）</option>
-                            <option value="global">2. 全域限定（永久總次數）</option>
-                            <option value="none">3. 不設限</option>
-                        </select>
-                        <input type="number" id="adminQuizLimitCount" class="code-input" min="1" max="1000000" value="10" style="margin:0;flex:1;min-width:110px;" placeholder="次數">
-                        <input type="number" id="adminQuizPrice" class="code-input" min="0.01" step="0.01" value="10" style="margin:0;flex:1;min-width:110px;" placeholder="每次價格">
-                        <button class="main-btn btn-accent" style="width:auto;margin-top:0;" onclick="saveAdminQuizLimit()">儲存限制與價格</button>
-                    </div>
-                </div>
-            </div>
-
-            </div>
-<div id="admin-modal-admin-section-limits" class="admin-feature-modal hidden" data-admin-modal="admin-section-limits">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-limits')">關閉此功能</button>
-<h4 style="margin-top:20px; color:var(--primary);" id="admin-section-limits">7. 特定用戶／特定題庫兌換次數覆寫</h4>
-            <p style="font-size:0.88em; color:#64748b;">可個別設定每日兌換次數、永久總兌換次數或不受限制；個別設定會優先於題庫公開設定。</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                <select id="admin-limit-user-select" class="code-input" style="margin:0; flex:1; min-width:180px;"><option value="">選擇用戶...</option></select>
-                <input type="text" id="admin-limit-quiz-code" class="code-input" placeholder="題庫代碼" style="margin:0; flex:1; min-width:140px;">
-                <select id="admin-limit-mode" class="code-input" style="margin:0; flex:1; min-width:150px;">
-                    <option value="time">時間限定（每日重置）</option>
-                    <option value="global">全域限定</option>
-                    <option value="none">不受限制</option>
-                </select>
-                <input type="number" id="admin-limit-count" class="code-input" min="1" max="1000000" value="10" placeholder="次數" style="margin:0; width:120px;">
-                <button class="main-btn btn-accent" style="width:auto;margin-top:0;" onclick="saveAdminUserQuizLimit()">儲存個別限制</button>
-            </div>
-
-            </div>
-<div id="admin-modal-admin-section-board" class="admin-feature-modal hidden" data-admin-modal="admin-section-board">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-board')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-board">8. 留言板、敏感詞與資料管理</h4>
-            <div class="admin-tool-grid">
-                <label>留言板狀態<select id="admin-board-enabled" class="code-input"><option value="true">啟用</option><option value="false">停用</option></select></label>
-                <label>每則留言上限<input id="admin-board-max-length" class="code-input" type="number" min="50" max="5000" value="1000"></label>
-                <label>留言限制提示<input id="admin-board-notice" class="code-input" placeholder="留言板說明"></label>
-                <label>髒字清單（逗號分隔）<input id="admin-banned-words" class="code-input" placeholder="髒字,敏感詞"></label>
-            </div>
-            <button class="main-btn btn-accent admin-wide-btn" onclick="saveBoardSettingsAdmin()">儲存留言板設定</button>
-            <div id="admin-board-moderation-list" class="admin-mini-list"></div>
-
-            </div>
-<div id="admin-modal-admin-section-profiles" class="admin-feature-modal hidden" data-admin-modal="admin-section-profiles">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-profiles')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-profiles">9. 帳號資料與遺忘帳號管理</h4>
-            <div class="admin-tool-grid">
-                <label>帳號<select id="admin-profile-user-select" class="code-input" onchange="loadAdminProfileEditor()"></select></label>
-                <label>系統辨識碼<input id="admin-profile-uid" class="code-input" placeholder="可由管理員設定初始碼"></label>
-                <label>顯示名稱<input id="admin-profile-name" class="code-input"></label>
-                <label>頭像<select id="admin-profile-avatar" class="code-input"></select></label>
-                <label>帳號狀態<select id="admin-profile-disabled" class="code-input"><option value="false">啟用</option><option value="true">停用</option></select></label>
-                <label>面板顯示<select id="admin-profile-forgotten" class="code-input"><option value="false">正常顯示</option><option value="true">遺忘帳號（隱藏）</option></select></label>
-            </div>
-            <button class="main-btn btn-accent admin-wide-btn" onclick="saveAdminProfileEditor()">儲存帳號資料</button>
-            <button class="main-btn btn-secondary admin-wide-btn" onclick="renderForgottenAccountsAdmin()">開啟遺忘帳號復原設定</button>
-            <div id="admin-forgotten-list" class="admin-mini-list"></div>
-
-            </div>
-<div id="admin-modal-admin-section-links" class="admin-feature-modal hidden" data-admin-modal="admin-section-links">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-links')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-links">10. 外部網域分享連結</h4>
-            <div class="admin-tool-grid">
-                <label>按鈕文字<input id="admin-link-label" class="code-input" placeholder="服務入口"></label>
-                <label>網址<input id="admin-link-url" class="code-input" placeholder="https://example.com"></label>
-                <label class="full-width">說明文字<textarea id="admin-link-description" class="chat-textarea" placeholder="向使用者說明此連結用途"></textarea></label>
-            </div>
-            <button class="main-btn btn-accent admin-wide-btn" onclick="addExternalLinkAdmin()">新增分享連結</button>
-            <div id="admin-external-links-list" class="admin-mini-list"></div>
-
-
-            </div>
-<div id="admin-modal-admin-section-gate" class="admin-feature-modal hidden" data-admin-modal="admin-section-gate">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-gate')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-gate">12. 時效性禁用閘門</h4>
-            <p class="muted-note">在指定時間區間禁止普通用戶進入測驗；管理員不受影響。時間到期後會自動放行。</p>
-            <div class="admin-tool-grid">
-                <label>閘門狀態<select id="admin-gate-enabled" class="code-input"><option value="false">關閉</option><option value="true">啟用</option></select></label>
-                <label>開始限制時間<input id="admin-gate-start" class="code-input" type="datetime-local"></label>
-                <label>結束限制時間<input id="admin-gate-end" class="code-input" type="datetime-local"></label>
-                <label class="full-width">提示文字<textarea id="admin-gate-message" class="chat-textarea" placeholder="時效閘門開啟時顯示的提示內容"></textarea></label>
-            </div>
-            <button class="main-btn btn-accent admin-wide-btn" onclick="saveTimeGateAdmin()">儲存時效閘門</button>
-            <div id="admin-gate-status" class="admin-mini-list"></div>
-            <div class="admin-tool-grid" style="margin-top:12px;">
-                <label>個別免疫帳號<select id="admin-gate-user-select" class="code-input"></select></label>
-                <label>免疫方式<select id="admin-gate-immunity-mode" class="code-input"><option value="none">取消免疫</option><option value="single">單次免疫</option><option value="lifetime">終生免疫</option></select></label>
-            </div>
-            <button class="main-btn btn-secondary admin-wide-btn" onclick="saveGateImmunityAdmin()">儲存個別免疫</button>
-
-            </div>
-<div id="admin-modal-admin-section-titles" class="admin-feature-modal hidden" data-admin-modal="admin-section-titles">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-titles')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-titles">13. 稱號創作與授予</h4>
-            <div class="admin-tool-grid">
-                <label>稱號名稱<input id="admin-title-name" class="code-input" maxlength="24" placeholder="例如：題庫守護者"></label>
-                <label>背景顏色<input id="admin-title-bg" class="code-input" type="color" value="#7c3aed"></label>
-                <label>文字顏色<input id="admin-title-fg" class="code-input" type="color" value="#ffffff"></label>
-                <label>授予帳號<select id="admin-title-user-select" class="code-input"></select></label>
-                <label>選擇稱號<select id="admin-title-select" class="code-input"></select></label>
-            </div>
-            <div class="export-button-grid title-admin-actions">
-                <button class="main-btn btn-accent" onclick="createTitleAdmin()">建立稱號</button>
-                <button class="main-btn btn-success" onclick="grantTitleAdmin()">授予稱號</button>
-                <button class="main-btn btn-secondary" onclick="cancelTitleAdmin()">取消稱號（可再達成）</button>
-                <button class="main-btn btn-danger" onclick="denyTitleAdmin()">剝奪稱號（永久禁止）</button>
-                <button class="main-btn btn-secondary" onclick="restoreDeniedTitleAdmin()">解除永久剝奪</button>
-            </div>
-            <div id="admin-title-list" class="admin-mini-list"></div>
-
-            </div>
-<div id="admin-modal-admin-section-reset" class="admin-feature-modal hidden" data-admin-modal="admin-section-reset">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-reset')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-reset">15. 資料重置與資訊面板管理</h4>
-            <p class="muted-note">重置會直接更新 Firebase，刪除或清空後無法由本頁復原；請確認選擇的範圍。</p>
-            <div class="admin-tool-grid">
-                <label>考試紀錄範圍<select id="admin-reset-history-scope" class="code-input"><option value="all">全部考試紀錄</option><option value="user">指定帳號紀錄</option></select></label>
-                <label>指定帳號<select id="admin-reset-history-user" class="code-input"></select></label>
-                <label>資訊面板資料<select id="admin-reset-info-kind" class="code-input"><option value="history">測驗紀錄統計</option><option value="usage">答題使用次數統計</option><option value="both">測驗紀錄與使用次數</option></select></label>
-            </div>
-            <div class="export-button-grid reset-action-grid">
-                <button class="main-btn btn-danger" onclick="resetExamRecordsAdmin()">清除選定考試紀錄</button>
-                <button class="main-btn btn-danger" onclick="resetInfoPanelAdmin()">重置資訊面板數據</button>
-            </div>
-            <div id="admin-reset-status" class="admin-mini-list"></div>
-
-            </div>
-<div id="admin-modal-admin-section-contests" class="admin-feature-modal hidden" data-admin-modal="admin-section-contests">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-contests')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-contests">16. 競賽／考試管理</h4>
-            <p class="muted-note">建立考場後，普通用戶可用考場編碼與密碼進入指定題庫；排名在設定的公布時間後開放查詢。</p>
-            <div class="admin-tool-grid">
-                <label>比賽／考試名稱<input id="admin-contest-name" class="code-input" placeholder="例如：第一次月考"></label>
-                <label>考場編碼<input id="admin-contest-code" class="code-input" placeholder="留空由系統產生"></label>
-                <label>考場密碼<input id="admin-contest-password" class="code-input" placeholder="提供給參賽者"></label>
-                <label>指定題庫代碼<input id="admin-contest-quiz" class="code-input" placeholder="例如 test01"></label>
-                <label>可作答次數<input id="admin-contest-attempts" class="code-input" type="number" min="1" max="100" value="1"></label>
-                <label>開始時間<input id="admin-contest-start" class="code-input" type="datetime-local"></label>
-                <label>結束時間<input id="admin-contest-end" class="code-input" type="datetime-local"></label>
-                <label>公布排名時間<input id="admin-contest-publish" class="code-input" type="datetime-local"></label>
-                <label class="full-width">題庫順序<select id="admin-contest-order" class="code-input"><option value="original">依題庫原順序</option><option value="random">每次隨機排序</option></select></label>
-            </div>
-            <button class="main-btn btn-accent admin-wide-btn" onclick="createContestAdmin()">建立比賽／考試</button>
-            <div id="admin-contest-list" class="admin-mini-list"></div>
-
-            </div>
-<div id="admin-modal-admin-section-mail" class="admin-feature-modal hidden" data-admin-modal="admin-section-mail">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-mail')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-mail">17. 站內郵件監督</h4>
-            <p class="muted-note">管理員可以查看每一則站內郵件與已讀／未讀狀態，不會改變一般寄信流程。</p>
-            <div id="admin-mail-list" class="admin-mini-list"></div>
-
-            </div>
-<div id="admin-modal-admin-section-export" class="admin-feature-modal hidden" data-admin-modal="admin-section-export">
-<button type="button" class="admin-modal-close" onclick="closeAdminFeature('admin-section-export')">關閉此功能</button>
-<h4 class="admin-section-title" id="admin-section-export">14. 文件輸出中心</h4>
-            <p class="muted-note">可輸出帳號、成績、回報、留言、操作紀錄與外部連結資料。</p>
-            <div class="export-button-grid">
-                <button class="main-btn btn-accent" onclick="exportAdminData('json')">下載完整 JSON</button>
-                <button class="main-btn btn-accent" onclick="exportAdminData('csv')">下載資料表 CSV</button>
-                <button class="main-btn btn-accent" onclick="exportAdminData('txt')">下載文字報告</button>
-                <button class="main-btn btn-success" onclick="exportAdminData('pdf')">下載管理報告 PDF</button>
-            </div>
-</div>
-        </div>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b data-to="3">3</b><span>大產品線：火箭、衛星、高階機器人</span></div>
+      <div class="stat rv" style="--d:1"><b data-to="2">2</b><span>大核心技術：晶片與人工智慧</span></div>
+      <div class="stat rv" style="--d:2"><b data-to="1">1</b><span id="statSlogan">個信念：掌握 0 與 1</span></div>
     </div>
-</div>
+  </div>
+</section>
 
-<div id="time-gate-modal" class="modal-overlay hidden">
-    <div class="modal-card time-gate-card">
-        <div class="gate-lock-mark">⏱</div>
-        <h3 style="color:#fff">時效閘門已開啟</h3>
-        <p id="time-gate-range" class="gate-time-range"></p>
-        <div id="time-gate-message" class="notice-modal-content"></div>
-
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div class="k">NEWS</div><h2>最新消息</h2></div>
+    <div class="board rv">
+      <div class="tabs" role="tablist" id="ntabs"></div>
+      <ul class="nlist" id="nlist"><li><div class="wrap"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></li></ul>
     </div>
-</div>
+    <p style="text-align:center;margin-top:26px" class="rv"><a class="lnk" href="news.html">查看全部消息 <svg class="i"><use href="#i-chevron-right"/></svg></a></p>
+  </div>
+</section>
 
-<div id="tutorial-modal" class="modal-overlay hidden tutorial-overlay">
-    <div class="modal-card tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
-        <div class="tutorial-topline"><span id="tutorial-step-count">教學 1 / 1</span><span class="tutorial-required">必修流程</span></div>
-        <div class="tutorial-progress"><span id="tutorial-progress-bar"></span></div>
-        <div class="tutorial-icon" id="tutorial-icon">⌁</div>
-        <h3 id="tutorial-title" style="color:#fff"></h3>
-        <p id="tutorial-body" class="tutorial-body"></p>
-        <div id="tutorial-checklist" class="tutorial-checklist"></div>
-        <div class="tutorial-actions">
-            <button id="tutorial-back" class="main-btn btn-secondary" onclick="tutorialBack()">上一步</button>
-            <button id="tutorial-next" class="main-btn btn-accent" onclick="tutorialNext()">開始教學</button>
-        </div>
-        <p class="tutorial-footnote">首次教學不可跳過，請依序完成全部流程後才能使用系統。</p>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="rackban rv zoom">
+      <div>
+        <div class="badge" style="margin-bottom:16px">免費工具</div>
+        <h2>在瀏覽器裡，<br><span class="grad-t">設計你的伺服器機架。</span></h2>
+        <p>依照尺寸、承重、散熱與走線自動排版，一鍵下載 3D 列印檔與組裝說明。登入 RMS 帳號就能把設計存到雲端。</p>
+        <div class="row"><a class="btn glow" href="tools.html?t=rackforge">開啟 RackForge</a><a class="lnk" href="products.html?id=p5">了解更多 <svg class="i"><use href="#i-chevron-right"/></svg></a></div>
+      </div>
+      <div class="stack" aria-hidden="true"><div class="u" style="--n:0"></div><div class="u" style="--n:1"></div><div class="u" style="--n:2"></div><div class="u" style="--n:3"></div><div class="u" style="--n:4"></div></div>
     </div>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap rv">
+    <h2>一個帳號，<br><span class="grad-t">使用 RMS 所有服務。</span></h2>
+    <p>建立 RMS 帳號，儲存機架設計、留言給我們，未來的新服務也用同一個帳號登入。</p>
+    <div class="row" id="ctaRow"><a class="btn pri" href="login.html#register">建立 RMS 帳號</a><a class="btn ghost" href="login.html">登入</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>RMS智慧科技</span></a><p class="slogan" id="footSlogan">掌握0與1的人，終將掌握全世界</p></div>
+<div><h4>網站導覽</h4><ul><li><a href="index.html">首頁</a></li><li><a href="about.html">關於我們</a></li><li><a href="products.html">產品與技術</a></li><li><a href="news.html">最新消息</a></li></ul></div>
+<div><h4>服務</h4><ul><li><a href="tools.html">線上工具</a></li><li><a href="tools.html?t=rackforge">RackForge 機架產生器</a></li><li><a href="login.html">RMS 帳號</a></li><li><a href="member.html">會員中心</a></li><li><a href="contact.html">聯絡我們</a></li></ul></div>
+<div><h4>聯絡資訊</h4><ul id="footInfo"><li><a href="contact.html">透過聯絡表單留言給我們</a></li></ul></div>
 </div>
-
-<div id="terms-gate-modal" class="modal-overlay hidden">
-    <div class="modal-card terms-gate-card">
-        <h3 style="color:#fff">請先閱讀並同意使用者條款</h3>
-        <div id="terms-gate-content" class="terms-box terms-gate-scroll"></div>
-        <label class="terms-gate-confirm"><input type="checkbox" id="terms-gate-checkbox" disabled> 我已閱讀至條款底部，並同意上述規範</label>
-        <button class="main-btn btn-accent" id="terms-gate-accept" disabled onclick="acceptTermsGate()">確認同意並繼續</button>
-        <button class="main-btn btn-secondary" style="margin-top:8px" onclick="closeTermsGate()">返回</button>
-    </div>
-</div>
-
-<div id="local-api-modal" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width:620px; text-align:left;">
-        <h3 style="color:#ffffff; margin-bottom:10px;">本地 API 配置</h3>
-        <p style="font-size:.85em;color:#cbd5e1;line-height:1.6;">本地設定只保存於此瀏覽器的 localStorage。目前只允許使用本地 API；選擇題不需要 API，簡答題與手寫題會在開始前檢查 API。</p>
-        <div style="display:grid; gap:10px;">
-            <select id="local-api-provider" class="code-input" onchange="updateApiProviderFields('local')">
-                <option value="gemini">Gemini</option>
-                <option value="openai">OpenAI 相容 API</option>
-                <option value="custom">自訂 OpenAI 相容服務</option>
-            </select>
-            <input type="password" id="local-api-key" class="code-input" placeholder="本地 API Key">
-            <input type="text" id="local-api-model" class="code-input" placeholder="模型，例如 gemini-flash-latest">
-            <input type="url" id="local-api-endpoint" class="code-input" placeholder="自訂端點（OpenAI 相容 API 使用）">
-            <label style="color:#e2e8f0;"><input type="checkbox" id="local-api-enabled"> 啟用本地 API（優先使用）</label>
-            <div id="local-api-status" style="font-size:.88em; min-height:20px;"></div>
-            <div style="display:flex; gap:10px;">
-                <button class="main-btn btn-accent" style="margin-top:0;" onclick="saveLocalApiConfig()">儲存本地設定</button>
-                <button class="main-btn btn-danger" style="margin-top:0;" onclick="clearLocalApiConfig()">清除本地設定</button>
-                <button class="main-btn btn-secondary" style="margin-top:0;" onclick="closeLocalApiModal()">取消</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 考生歷史成績檢視 Modal -->
-<div id="admin-history-modal" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width: 600px;">
-        <h3 id="admin-history-modal-title" style="color:#ffffff; margin-bottom:15px;">考生歷史成績紀錄</h3>
-        <div id="admin-history-modal-content" style="text-align:left; font-size:0.9em; background:#0f172a; padding:15px; border-radius:6px; color:#e2e8f0; margin-bottom:15px; max-height:350px; overflow-y:auto; line-height:1.6;">
-            載入中...
-        </div>
-        <button class="main-btn btn-secondary" onclick="closeAdminHistoryModal()">關閉</button>
-    </div>
-</div>
-
-<div id="rank-modal" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width: 550px;">
-        <h3 id="rank-modal-title" style="color:#ffffff; margin-bottom:15px;">題庫排行榜 (Top 1 - 30)</h3>
-        <div id="rank-modal-content" style="text-align:left; font-size:0.9em; background:#0f172a; padding:15px; border-radius:6px; color:#e2e8f0; margin-bottom:15px; max-height:350px; overflow-y:auto; line-height:1.6;">
-            載入中...
-        </div>
-        <button class="main-btn btn-secondary" onclick="closeRankModal()">關閉</button>
-    </div>
-</div>
-
-<div id="rank-detail-modal" class="modal-overlay hidden" style="z-index: 2005;">
-    <div class="modal-card" style="max-width: 420px;">
-        <h3 style="color:#ffffff; margin-bottom:15px;">成績詳細資訊</h3>
-        <div id="rank-detail-content" style="text-align:left; font-size:0.92em; background:#0f172a; padding:15px; border-radius:6px; color:#e2e8f0; margin-bottom:15px; line-height:1.8;">
-            載入中...
-        </div>
-        <button class="main-btn btn-secondary" onclick="closeRankDetailModal()">關閉</button>
-    </div>
-</div>
-
-
-<div id="quiz-password-modal" class="modal-overlay hidden">
-    <div class="modal-card">
-        <h3 style="color:#ffffff; margin-bottom:15px;">題庫密碼驗證</h3>
-        <div id="quiz-password-summary" class="quiz-entry-summary"></div>
-        <input type="password" id="quiz-password-modal-input" class="code-input" placeholder="請輸入題庫密碼">
-        <button class="main-btn btn-accent" onclick="submitQuizPassword()">確認密碼</button>
-        <button class="main-btn btn-danger" style="margin-top:8px;" onclick="cancelQuizEntry()">取消</button>
-    </div>
-</div>
-<div id="quiz-entry-confirm-modal" class="modal-overlay hidden">
-    <div class="modal-card">
-        <h3 style="color:#ffffff; margin-bottom:15px;">即將進入題庫</h3>
-        <div id="quiz-entry-summary" class="quiz-entry-summary"></div>
-        <button class="main-btn btn-success" onclick="confirmQuizEntry()">確認兌換並進入</button>
-        <button class="main-btn btn-danger" style="margin-top:8px;" onclick="cancelQuizEntry()">取消</button>
-        <div id="quiz-entry-countdown" class="countdown-note">尚未扣點；請確認價格後再繼續。</div>
-    </div>
-</div>
-<div id="points-loan-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="points-loan-modal-title">
-    <div class="modal-card points-loan-modal-card">
-        <h3 id="points-loan-modal-title" style="color:#ffffff; margin-bottom:12px;">積分銀行急難借款</h3>
-        <div id="points-loan-modal-summary" class="points-loan-modal-summary"></div>
-        <div class="points-loan-terms-box"><strong>借款條款</strong><ul>
-            <li>積分銀行旨在協助使用題庫／複習時積分不足的急難需求，並非高利貸或投資商品。</li>
-            <li>借款本金不得超過管理員為此帳號設定的上限；每筆借款自核准起 30 天到期。</li>
-            <li>到期應償還本金及固定額外 5%，不複利；不因提早還款減少固定費用。</li>
-            <li>收到的限時積分會優先自動還款；到期時自動先扣限時、再扣永久積分。</li>
-            <li>到期仍不足的部分會保留為欠款並鎖定新借款；離線期間無法即時扣款，於下次登入或交易補結算。</li>
-        </ul></div>
-        <label class="points-loan-consent"><input id="points-loan-consent" type="checkbox" onchange="togglePointsLoanConsent()"> 我已閱讀並同意上述條款及自動扣款安排。</label>
-        <button id="points-loan-confirm-btn" class="main-btn btn-success" disabled onclick="confirmPointsLoan()">同意條款並確認借款</button>
-        <button class="main-btn btn-secondary" style="margin-top:8px;" onclick="cancelPointsLoan()">取消</button>
-    </div>
-</div>
-<div id="logout-modal" class="modal-overlay hidden">
-    <div class="modal-card">
-        <h3 style="color:#ffffff; margin-bottom:15px;">設備登出驗證</h3>
-        <p style="font-size:0.9em; color:#cbd5e1; margin-bottom:15px;">目前帳號：<span id="logout-modal-email" style="color:#38bdf8;"></span><br>請輸入管理員設定的設備登出許可碼，以安全登出目前帳號。</p>
-        <input type="password" id="logout-password-input" class="code-input" placeholder="請輸入設備登出許可碼">
-        <button class="main-btn btn-danger" onclick="confirmLogout()">確認登出</button>
-        <button class="main-btn btn-secondary" style="margin-top:8px;" onclick="closeLogoutModal()">取消</button>
-    </div>
-</div>
-
-<div id="pdf-modal" class="modal-overlay hidden">
-    <div class="modal-card">
-        <div id="pdf-step-1">
-            <h3 style="color:#ffffff; margin-bottom:15px;">請選擇 PDF 匯出格式</h3>
-            <p style="font-size:0.9em; color:#cbd5e1; margin-bottom:20px;">您希望下載的 PDF 是否包含錯題細節與答案解析？</p>
-            <button class="main-btn btn-accent" onclick="selectPdfFormat(false)">僅評量結果 (簡要版)</button>
-            <button class="main-btn btn-success" id="btn-pdf-with-wrong" onclick="selectPdfFormat(true)">評量結果 + 錯題解析</button>
-            <button class="main-btn btn-secondary" style="margin-top:10px;" onclick="closePdfModal()">取消</button>
-        </div>
-
-        <div id="pdf-step-2" class="hidden">
-            <h3 style="color:#ffffff; margin-bottom:15px;">附加元件驗證</h3>
-            <p style="font-size:0.9em; color:#cbd5e1; margin-bottom:20px;">請問是否需要在此 PDF 加入附加元件代碼？</p>
-            <div style="display:flex; gap:10px;">
-                <button class="main-btn btn-success" onclick="showAddonInput(true)">是</button>
-                <button class="main-btn btn-secondary" onclick="showAddonInput(false)">否 (直接下載)</button>
-            </div>
-        </div>
-
-        <div id="pdf-step-3" class="hidden">
-            <h3 style="color:#ffffff; margin-bottom:12px;">輸入附加元件與選擇印章</h3>
-            <p style="font-size:0.85em; color:#94a3b8; margin-bottom:12px;">請輸入附加元件代碼；正式印章請於紅框內加蓋紙本正本印章。</p>
-
-            <input type="text" id="addon-code-input" class="code-input" placeholder="請輸入附加元件代碼 (必填)" style="text-align:center; font-weight:bold;">
-
-            <button class="main-btn btn-accent" onclick="confirmAddonAndDownload()">確定並下載 PDF</button>
-            <button class="main-btn btn-secondary" style="margin-top:8px;" onclick="closePdfModal()">取消</button>
-        </div>
-    </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="assets/js/app.js?v=20261123-bank-balance-adjustment"></script>
-<script src="assets/js/points-bank-ui.js?v=20261123-bank-balance-adjustment"></script>
-
-<script src="assets/js/extensions.js"></script>
-<div id="ui-message-modal" class="modal-overlay hidden"><div class="modal-card"><h3 id="ui-message-title" style="color:#fff">系統訊息</h3><div id="ui-message-content" class="notice-modal-content"></div><button class="main-btn btn-accent" onclick="closeUiMessage()">知道了</button></div></div>
-
-<!-- Firebase SDK 模組初始化與資料同步 -->
-<script type="module" src="assets/js/firebase.js?v=20261123-bank-balance-adjustment"></script>
-
-<script src="assets/js/mbti.js"></script>
-
+<div class="bottom"><span>© <span id="year">2026</span> RMS智慧科技 版權所有</span><span id="footNote"></span><a href="terms.html">服務條款與隱私權政策</a></div>
+</div></footer>
+<div id="toast" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:12px">本網站需要啟用 JavaScript。</p></noscript>
 </body>
 </html>
