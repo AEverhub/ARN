@@ -76,9 +76,18 @@
                     <input type="text" id="auth-verify-code" class="code-input" autocomplete="one-time-code" placeholder="輸入驗證碼">
                 </div>
 
-                <h3>使用者服務條款</h3>
-                <button type="button" class="terms-toggle-btn" onclick="toggleTermsDetails()" aria-controls="terms-details-box" aria-expanded="false">查看完整服務條款</button>
-                <div class="terms-box hidden" id="terms-details-box">
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="agree-terms" required> 我已閱讀並同意服務條款與隱私資料使用說明</label>
+                </div>
+                <div id="status-msg" style="color:var(--accent); font-size:.85em; margin:10px 0; text-align:left;">正在連線並讀取系統資料…</div>
+            </div>
+            <button id="auth-submit-btn" type="submit" class="main-btn" style="background:#cbd5e1; color:#64748b;" disabled>登入</button>
+        </form>
+    </div>
+
+    <div class="rms-terms-below">
+        <button type="button" class="terms-toggle-btn rms-terms-link" onclick="toggleTermsDetails()" aria-controls="terms-details-box" aria-expanded="false">查看服務條款與隱私政策</button>
+                        <div class="terms-box hidden" id="terms-details-box">
                 <p><strong>第一條：學術用途與免責聲明</strong><br>
                 本系統所提供之測驗內容、學術題目及解析僅供學術交流與個人自我評量用途。系統開發方與學術內容提供者已盡力確保內容之正確性，惟不保證所有資訊皆毫無疏漏。若因題目錯誤、系統延遲、評分偏差或其他不可抗力因素導致使用者之正式考試成績、權益 or 決策產生偏差，本系統及開發方概不負任何法律責任與賠償義務。</p>
                 <p><strong>第二條：勘誤回報義務</strong><br>
@@ -90,13 +99,6 @@
                 <p><strong>第六條：外部連結與第三方服務</strong><br>系統可能顯示管理員設定的外部連結或第三方服務。使用者前往外部網域時應自行確認其內容與隱私政策，系統不對外部網站內容負責。</p>
                 <p><strong>第七條：資料保留與管理紀錄</strong><br>為維持系統安全與處理爭議，系統可能保留登入、測驗、留言、申訴、管理操作與裝置相關紀錄，並依系統管理政策進行保存、查詢與匯出。</p>
             </div>
-                <div class="checkbox-group">
-                    <label><input type="checkbox" id="agree-terms" required> 我已閱讀並同意服務條款與隱私資料使用說明</label>
-                </div>
-                <div id="status-msg" style="color:var(--accent); font-size:.85em; margin:10px 0; text-align:left;">正在連線並讀取系統資料…</div>
-            </div>
-            <button id="auth-submit-btn" type="submit" class="main-btn" style="background:#cbd5e1; color:#64748b;" disabled>登入</button>
-        </form>
     </div>
 
     <div id="quiz-entry-area" class="hidden" style="margin-top:0;">
