@@ -1195,7 +1195,7 @@
 #login-screen .seg[data-on="1"] i { transform: translateX(100%); }
 #login-screen .field { display: block; margin-bottom: 16px; color: var(--rms-fg); font-size: .9rem; font-weight: 600; }
 #login-screen .field > span:first-child { display: block; margin-bottom: 6px; }
-#login-screen .inp { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--rms-line2); border-radius: 10px; outline: 0; background: rgba(255,255,255,.055); color: var(--rms-fg); }
+#login-screen .inp { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--rms-line2); border-radius: 10px; outline: 0; background: rgba(255,255,255,.055); color: var(--rms-fg); }
 #login-screen .inp::placeholder { color: var(--rms-fg3); }
 #login-screen .inp:focus { border-color: var(--rms-a1); box-shadow: 0 0 0 3px rgba(90,200,250,.13); }
 #login-screen .uname, #login-screen .pw { position: relative; display: block; }
