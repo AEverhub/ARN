@@ -90,7 +90,7 @@
                     <label class="field"><span>密碼</span><span class="pw"><input type="password" id="auth-pass" class="inp" name="password" autocomplete="current-password" placeholder="請輸入密碼" required><button type="button" id="auth-pass-toggle" aria-label="顯示密碼" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button></span></label>
                     <div id="register-extra-fields" class="hidden register-panel-fields">
                         <label class="field"><span>顯示名稱</span><input type="text" id="auth-name" class="inp" name="display-name" autocomplete="name" placeholder="請輸入姓名"></label>
-                        <span class="hint">註冊時請設定姓名；使用者帳號會以 @rms.com 作為系統識別。</span>
+                        <span class="hint">註冊時請設定姓名；帳號名稱由系統自動處理。官網目前登入識別格式為帳號名稱@id.vrms.cloud。</span>
                     </div>
                     <div id="verification-code-area" class="hidden register-panel-fields">
                         <label class="field"><span>重複註冊驗證碼</span><input type="text" id="auth-verify-code" class="inp" autocomplete="one-time-code" placeholder="輸入驗證碼"></label>
@@ -382,9 +382,29 @@
     </div>
 
     <div id="mail-screen" class="hidden sub-view" style="color:#333;">
-        <div class="board-hero"><h3>站內郵件</h3><p>使用站內 UID 寄送郵件；實際帳號格式為 UID@rms.com。</p></div>
+        <div class="board-hero"><h3>站內郵件</h3><p>收件人欄只需輸入 ARN 帳號名稱（例如 user01）。官網登入識別格式為帳號名稱@id.vrms.cloud；兩站尚未安全配對前，帳號名稱相同不代表同一身分。</p></div>
+        <section class="mail-shared-card" aria-labelledby="mail-link-heading">
+            <h4 id="mail-link-heading">跨站新信箱</h4>
+            <p>一般新信會走獨立的新信箱。配對後，ARN 與官網可查看同一人的新信；未配對時各自只看自己的新信。舊信不搬移，客服與管理員公告仍留在原路徑。請只連結自己控制的兩個帳號。</p>
+            <div id="mail-link-status" role="status" aria-live="polite">正在確認配對狀態…</div>
+            <div class="mail-pair-actions">
+                <button type="button" id="mail-pair-create" class="btn-sm btn-accent">產生一次性配對資料</button>
+                <button type="button" id="mail-pair-cancel" class="btn-sm btn-secondary hidden">取消配對碼</button>
+                <button type="button" id="mail-pair-unlink" class="btn-sm btn-danger hidden">解除跨站配對</button>
+            </div>
+            <div id="mail-pair-code-box" class="hidden">
+                <label for="mail-pair-token">請在 4 分鐘內貼到官網配對欄</label>
+                <div class="mail-pair-token-row"><input id="mail-pair-token" class="code-input" readonly aria-label="一次性配對資料"><button type="button" id="mail-pair-copy" class="btn-sm btn-accent">複製配對資料</button></div>
+                <small>配對資料只能使用一次。若已逾時，請重新產生；不要把它傳給他人。</small>
+            </div>
+            <div class="mail-shared-tabs" role="tablist" aria-label="跨站新信分類">
+                <button type="button" id="shared-mail-in-tab" aria-selected="true">收件匣</button>
+                <button type="button" id="shared-mail-out-tab" aria-selected="false">寄件備份</button>
+            </div>
+            <div id="shared-mail-list" class="mail-list" aria-live="polite">請稍候…</div>
+        </section>
         <div class="mail-layout">
-            <section class="mail-compose-card"><h4>撰寫郵件</h4><input id="mail-to" class="code-input" placeholder="收件人 UID（例如 user01）"><input id="mail-subject" class="code-input" placeholder="主旨"><textarea id="mail-body" class="chat-textarea" placeholder="郵件內容"></textarea><button class="main-btn btn-accent" onclick="sendRmsMail()">寄出郵件</button></section>
+            <section class="mail-compose-card"><h4>撰寫郵件</h4><input id="mail-to" class="code-input" placeholder="收件人帳號名稱（例如 user01）"><input id="mail-subject" class="code-input" placeholder="主旨"><textarea id="mail-body" class="chat-textarea" placeholder="郵件內容"></textarea><button class="main-btn btn-accent" onclick="sendRmsMail()">寄出郵件</button></section>
             <section class="mail-inbox-card"><div class="mail-section-head"><h4>收件匣</h4><span id="mail-inbox-count" class="muted-note"></span></div><div id="mail-inbox-list" class="mail-list"></div></section>
         </div>
     </div>
@@ -842,12 +862,13 @@
         <div class="tutorial-icon" id="tutorial-icon">⌁</div>
         <h3 id="tutorial-title" style="color:#fff"></h3>
         <p id="tutorial-body" class="tutorial-body"></p>
+        <div id="tutorial-mission" class="tutorial-mission" aria-label="本步互動任務"></div>
         <div id="tutorial-checklist" class="tutorial-checklist"></div>
         <div class="tutorial-actions">
             <button id="tutorial-back" class="main-btn btn-secondary" onclick="tutorialBack()">上一步</button>
             <button id="tutorial-next" class="main-btn btn-accent" onclick="tutorialNext()">開始教學</button>
         </div>
-        <p class="tutorial-footnote">首次教學不可跳過，請依序完成全部流程後才能使用系統。</p>
+        <p class="tutorial-footnote">首次教學需逐步完成。進度保存在這個瀏覽器；清除網站資料或換裝置後，可能需要重新教學。</p>
     </div>
 </div>
 

@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-analytics.js";
-    import { getDatabase, ref, set, get, child, remove, runTransaction } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+    import { getDatabase, ref, set, get, child, remove, update, push, onValue, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 
     const firebaseConfig = {
@@ -23,6 +23,112 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
     const normalizeRmsEmail = value => {
         const input = String(value || '').trim().toLowerCase();
         return input.includes('@') ? input : `${input}${AUTH_SUFFIX}`;
+    };
+    // 專用新郵件路徑：所有 UID／寄件 email 均取自 Firebase Auth，不接受 UI 傳入的寄件身份。
+    const linkedMailBase = 'rmsweb/linkedMail/mailboxes';
+    function requireRmsMailUser() {
+        const user = auth.currentUser;
+        if (!user?.uid || !/^[^@]+@rms\.com$/i.test(user.email || '')) throw new Error('請先使用 ARN 帳號登入。');
+        return user;
+    }
+    async function currentMailLink(user = requireRmsMailUser()) {
+        const snap = await get(ref(db, `rmsweb/mailLinks/byUid/${user.uid}`));
+        return snap.exists() ? snap.val() : null;
+    }
+    window.fbRmsMailLinkState = async function() {
+        const user = requireRmsMailUser();
+        return await currentMailLink(user);
+    };
+    window.fbRmsMailCreateChallenge = async function() {
+        const user = requireRmsMailUser();
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        const code = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        await update(ref(db), {
+            [`rmsweb/mailLinks/challenges/${code}`]: { arnUid: user.uid, createdAt: serverTimestamp() },
+            [`rmsweb/limits/${user.uid}/pair`]: serverTimestamp()
+        });
+        return { code, token: `${user.uid}:${code}`, expiresAt: Date.now() + 240000 };
+    };
+    window.fbRmsMailCancelChallenge = async function(code) {
+        const user = requireRmsMailUser();
+        if (!/^[a-f0-9]{64}$/i.test(String(code || ''))) return false;
+        await remove(ref(db, `rmsweb/mailLinks/challenges/${code}`));
+        return true;
+    };
+    window.fbRmsMailUnlink = async function() {
+        const user = requireRmsMailUser(), link = await currentMailLink(user);
+        if (!link?.peerUid) return false;
+        await update(ref(db), {
+            [`rmsweb/mailLinks/byUid/${user.uid}`]: null,
+            [`rmsweb/mailLinks/byUid/${link.peerUid}`]: null
+        });
+        return true;
+    };
+    window.fbRmsMailSend = async function({ toUser, subject, body }) {
+        const user = requireRmsMailUser();
+        const name = String(toUser || '').trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(name)) throw new Error('收件人帳號名稱格式不正確。');
+        const [arnTarget, siteTarget] = await Promise.all([
+            get(ref(db, `rmsweb/arnUsernames/${name}`)),
+            get(ref(db, `rmsweb/usernames/${name}`))
+        ]);
+        if (arnTarget.exists() && siteTarget.exists() && arnTarget.val() !== siteTarget.val()) throw new Error('此帳號名稱在 ARN 與官網各有不同帳號，為避免寄錯，目前無法只用名稱寄送。請對方提供未重複的帳號名稱。');
+        const target = arnTarget.exists() ? arnTarget : siteTarget;
+        if (!target.exists()) throw new Error('找不到此帳號；對方需先在 ARN 或官網登入一次以加入新信索引。');
+        const toUid = target.val();
+        const id = push(ref(db, `${linkedMailBase}/${user.uid}`)).key;
+        const common = {
+            fromUid: user.uid, fromEmail: user.email, toUid, toUser: name,
+            subject: String(subject || '').trim().slice(0, 80), body: String(body || '').trim().slice(0, 5000),
+            at: serverTimestamp(), deleted: false
+        };
+        if (!common.subject || !common.body) throw new Error('請輸入主旨和郵件內容。');
+        await update(ref(db), {
+            [`${linkedMailBase}/${user.uid}/${id}`]: { ...common, box: 'out', read: true },
+            [`${linkedMailBase}/${toUid}/${id}`]: { ...common, box: 'in', read: false },
+            [`rmsweb/limits/${user.uid}/mail`]: serverTimestamp()
+        });
+        return id;
+    };
+    window.fbRmsMailList = async function() {
+        const user = requireRmsMailUser(), link = await currentMailLink(user).catch(() => null);
+        const owners = [...new Set([user.uid, link?.peerUid].filter(Boolean))];
+        const snapshots = await Promise.all(owners.map(async mailboxUid => {
+            const snap = await get(ref(db, `${linkedMailBase}/${mailboxUid}`));
+            return [mailboxUid, snap.exists() ? snap.val() : {}];
+        }));
+        return snapshots.flatMap(([mailboxUid, rows]) => Object.entries(rows || {}).map(([id, m]) => ({
+            id: `shared:${id}`, mailId: id, mailboxUid, shared: true, box: m.box, from: m.fromUid,
+            fromUid: m.fromUid, fromUser: String(m.fromEmail || '').split('@')[0],
+            fromName: String(m.fromEmail || '').split('@')[0], to: m.toUid, toUid: m.toUid,
+            toUser: m.toUser, subject: m.subject, body: m.body, at: m.at,
+            read: m.read, deleted: m.deleted, kind: 'user'
+        })));
+    };
+    async function requireOwnLinkedMailbox(mailboxUid) {
+        const user = requireRmsMailUser(), link = await currentMailLink(user).catch(() => null);
+        if (mailboxUid !== user.uid && mailboxUid !== link?.peerUid) throw new Error('沒有權限執行此郵件操作。');
+        return user;
+    }
+    window.fbRmsMailSetRead = async function(mailboxUid, id) {
+        await requireOwnLinkedMailbox(mailboxUid);
+        return update(ref(db, `${linkedMailBase}/${mailboxUid}/${id}`), { read: true });
+    };
+    window.fbRmsMailDelete = async function(mailboxUid, id) {
+        await requireOwnLinkedMailbox(mailboxUid);
+        return update(ref(db, `${linkedMailBase}/${mailboxUid}/${id}`), { deleted: true });
+    };
+    window.fbRmsMailSubscribe = function(callback) {
+        const user = requireRmsMailUser();
+        let offPeer = null;
+        const offBox = onValue(ref(db, `${linkedMailBase}/${user.uid}`), callback);
+        const offLink = onValue(ref(db, `rmsweb/mailLinks/byUid/${user.uid}`), snap => {
+            offPeer?.(); offPeer = null;
+            const peer = snap.val()?.peerUid;
+            if (peer) offPeer = onValue(ref(db, `${linkedMailBase}/${peer}`), callback);
+            callback();
+        });
+        return () => { offBox(); offPeer?.(); offLink(); };
     };
     const POINTS_PENDING_REQUESTS_KEY = 'arn_points_pending_requests_v1';
     function preparePointsRequest(action, payload, uid) {
@@ -55,16 +161,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/fireba
         if (displayName) await updateProfile(result.user, { displayName });
         return result.user;
     };
-    window.rmsAuthUpsertProfile = async (user, displayName = '') => {
-        if (!user?.uid || !user.email) return;
-        const profileRef = ref(db, `rmsweb/users/${user.uid}`);
-        const snapshot = await get(profileRef);
-        const previous = snapshot.exists() ? snapshot.val() : {};
-        await set(profileRef, {
-            username: user.email.replace(/@rms\.com$/i, ''),
-            name: displayName || previous.name || user.displayName || user.email.split('@')[0],
-            createdAt: previous.createdAt || Date.now()
-        });
+    window.rmsAuthUpsertProfile = async function(user) {
+        if (!user?.uid || !user.email || !/@rms\.com$/i.test(user.email)) return;
+        const username = user.email.replace(/@rms\.com$/i, '').toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(username)) throw new Error('ARN 帳號名稱格式不正確，無法加入新信收件索引。');
+        // ARN 名稱索引獨立於官網 usernames/users，避免同名帳號互相覆寫或合併。
+        await set(ref(db, `rmsweb/arnUsernames/${username}`), user.uid);
     };
     window.rmsAuthSignOut = () => auth.signOut();
     onAuthStateChanged(auth, () => window.rmsAuthNotify?.());

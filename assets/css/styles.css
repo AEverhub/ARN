@@ -755,17 +755,30 @@
         .admin-operation-group .admin-group-kicker::before { background:#6366f1; box-shadow:0 0 0 4px #e0e7ff; }
         .admin-group-description { margin:0 0 12px; color:#64748b; font-size:.86em; }
         .tutorial-overlay { z-index:10020; background:rgba(2,6,23,.86); backdrop-filter:blur(8px); }
-        .tutorial-card { width:min(620px,calc(100vw - 28px)); text-align:left; border:1px solid rgba(148,163,184,.35); box-shadow:0 24px 80px rgba(2,6,23,.5); }
+        .tutorial-card { width:min(620px,calc(100vw - 28px)); max-height:90vh; overflow:auto; text-align:left; border:1px solid rgba(148,163,184,.35); box-shadow:0 24px 80px rgba(2,6,23,.5); }
         .tutorial-topline { display:flex; justify-content:space-between; gap:12px; color:#cbd5e1; font-size:.8em; font-weight:800; letter-spacing:.06em; }
         .tutorial-required { color:#fbbf24; }
         .tutorial-progress { height:7px; background:#1e293b; border-radius:99px; overflow:hidden; margin:14px 0 22px; }
         .tutorial-progress span { display:block; height:100%; width:0; background:linear-gradient(90deg,#22d3ee,#818cf8); border-radius:inherit; transition:width .25s ease; }
         .tutorial-icon { width:62px; height:62px; display:grid; place-items:center; border-radius:20px; color:#fff; font-size:2em; background:linear-gradient(135deg,#0ea5e9,#6366f1); margin-bottom:14px; }
         .tutorial-body { color:#e2e8f0; line-height:1.8; white-space:pre-line; min-height:92px; }
+        .tutorial-mission { padding:16px; border:1px solid rgba(34,211,238,.34); border-radius:16px; background:linear-gradient(135deg,rgba(14,116,144,.2),rgba(79,70,229,.18)); transition:border-color .2s,transform .2s; }
+        .tutorial-mission.is-complete { border-color:rgba(52,211,153,.7); transform:translateY(-1px); }
+        .tutorial-mission-title { color:#f8fafc; font-weight:850; line-height:1.5; }
+        .tutorial-mission-hint,.tutorial-interaction-status { color:#cbd5e1; font-size:.86em; line-height:1.6; margin:8px 0 0; }
+        .tutorial-interaction-status { min-height:1.5em; color:#a5f3fc; }
+        .tutorial-choice-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-top:12px; }
+        .tutorial-mission-btn { min-height:48px; padding:11px 14px; border:1px solid #64748b; border-radius:12px; background:#172554; color:#fff; font:inherit; font-weight:750; cursor:pointer; touch-action:manipulation; transition:transform .15s,background .15s,border-color .15s; }
+        .tutorial-mission-btn:hover { transform:translateY(-2px); background:#1e3a8a; border-color:#67e8f9; }
+        .tutorial-mission-btn:active { transform:scale(.97); }
+        .tutorial-mission-btn:focus-visible { outline:3px solid #67e8f9; outline-offset:2px; }
+        .tutorial-mission-btn:disabled { cursor:default; opacity:.72; }
+        .tutorial-mission-action { display:block; width:100%; margin-top:12px; background:linear-gradient(120deg,#0e7490,#4f46e5); }
         .tutorial-checklist { display:grid; gap:8px; margin:16px 0 4px; }
         .tutorial-check { padding:10px 12px; border-radius:10px; background:#0f172a; color:#cbd5e1; font-size:.88em; border:1px solid #334155; }
         .tutorial-check::before { content:"✓"; color:#34d399; font-weight:900; margin-right:8px; }
         .tutorial-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:22px; }
+        .tutorial-actions button:disabled { opacity:.45; cursor:not-allowed; }
         .tutorial-footnote { color:#94a3b8; font-size:.76em; margin:14px 0 0; text-align:center; }
         .tutorial-admin-grid { margin-bottom:10px; }
         @media (max-width:600px){ .tutorial-actions { flex-direction:column-reverse; } .tutorial-actions button { width:100%; } .tutorial-card { padding:20px; } }
@@ -831,6 +844,14 @@
         .terms-gate-card { max-width:680px; text-align:left; }
         .terms-gate-scroll { max-height:45vh; overflow-y:auto; background:#0f172a; color:#e2e8f0; }
         .terms-gate-confirm { display:block; color:#e2e8f0; margin:12px 0; line-height:1.5; }
+        .mail-shared-card { background:#fff; border:1px solid #d7e0ea; border-radius:10px; padding:16px; margin:14px 0; box-shadow:0 5px 15px rgba(15,23,42,.06); }
+        .mail-shared-card h4 { margin:0 0 8px; color:#20344d; }
+        .mail-shared-card p,.mail-shared-card small { color:#64748b; line-height:1.55; }
+        .mail-pair-actions,.mail-pair-token-row,.mail-shared-tabs { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+        .mail-pair-token-row .code-input { flex:1 1 260px; min-width:0; overflow-wrap:anywhere; }
+        .mail-shared-tabs button { border:1px solid #cbd5e1; background:#f8fafc; color:#20344d; border-radius:8px; min-height:38px; padding:6px 12px; }
+        .mail-shared-tabs button[aria-selected="true"] { background:#20344d; color:#fff; }
+        .mail-shared-card #mail-link-status { color:#334155; font-weight:700; }
         @media (max-width: 600px) {
             .admin-tool-grid,.export-button-grid { grid-template-columns:1fr; }
             .admin-tool-grid .full-width { grid-column:auto; }
